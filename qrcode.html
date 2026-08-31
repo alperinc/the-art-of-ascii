@@ -1,0 +1,815 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ücretsiz Karekod Oluştur | QR Code Generator Türkçe | karekod.sanalorman.com</title>
+
+
+    <!-- Meta Description -->
+    <meta name="description" content="Link, restoran menüsü, IBAN, WhatsApp, konum, Wi-Fi şifresi ve daha fazlası için ücretsiz karekod oluşturun. Renk, logo ve çerçeve seçenekleri ile profesyonel QR kod üretimi. Hemen dene!">
+
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="karekod, karekod oluştur, qr kod, qr kod oluşturma, qr code generator, ücretsiz karekod, online karekod, logolu karekod, restoran karekod menü, whatsapp karekod, iban karekod, wifi karekod, qr code türkçe, karekod oluşturucu, qr kod indir, svg karekod, png karekod, tasarımlı karekod">
+
+    <!-- Robots -->
+    <meta name="robots" content="index, follow">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://karekod.sanalorman.com/" />
+
+    <!-- Language -->
+    <meta http-equiv="content-language" content="tr">
+
+
+
+    <!-- Favicon & App Icons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+    <link rel="manifest" href="./assets/site.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/android-chrome-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="./assets/android-chrome-512x512.png">
+    <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon">
+    <meta name="theme-color" content="#2e3e78">
+
+
+ 
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "Ücretsiz Karekod Oluşturucu",
+          "url": "https://karekod.sanalorman.com",
+          "description": "Ücretsiz QR kod oluşturma aracı. Link, WhatsApp, Wi-Fi, IBAN ve menü karekodu oluşturun. Logo, çerçeve ve renk seçenekleri ile kaliteli karekod üretimi.",
+          "applicationCategory": "Utility",
+          "operatingSystem": "All",
+          "inLanguage": "tr-TR",
+          "image": "https://karekod.sanalorman.com/assets/preview-cover.png",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "TRY"
+          },
+          "creator": {
+            "@type": "Organization",
+            "name": "Sanal Orman",
+            "url": "https://sanalorman.com"
+          }
+        }
+    </script>
+    <!-- CSS dosyaları -->
+    <link rel="stylesheet" href="qrcode.css" />
+    <!-- Bootstrap Icons (profesyonel ikon seti) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+    <!-- Harici kütüphaneler -->
+    <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0/lib/qr-code-styling.js"></script>
+    <!-- Animasyonlu GIF encode (gifuct-js decode tarafı JS içinde dinamik import edilir) -->
+    <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized@1.0.1/dist/gif.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Üst navigasyon çubuğu -->
+        <header class="topbar">
+            <div class="brand-wrapper">
+                <a href="/" class="brand-link">
+                    <img class="brand-img" src="./assets/logo.png" alt="QR Creator — Karekod Oluşturucu" />
+                </a>
+            </div>
+        </header>
+
+        <!-- Ana içerik alanı -->
+        <main class="wrap">
+            <!-- SAĞ PANEL - Önizleme ve İndirme -->
+            <section class="right card sticky">
+                <div class="qr-card">
+                    <!--<h3 style="margin-bottom: 12px; color: #fff;">Önizleme</h3>-->
+
+                    <div class="preview-wrap">
+                        <!-- Placeholder image - URL yokken gösterilir -->
+                        <img id="qr-placeholder"
+                             src="./assets/placeholder.png"
+                             alt="QR Placeholder"
+                             style="max-width: 60%; opacity: 0.85; transition: opacity 0.3s ease;">
+
+                        <!-- QR canvas - URL girilince gösterilir -->
+                        <canvas id="preview-canvas" style="display: none;"></canvas>
+                    </div>
+                </div>
+
+                <div class="download-row">
+                    <button id="btn-png" class="btn-download btn-png">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>PNG İndir</span>
+                    </button>
+                    <button id="btn-svg" class="btn-download btn-svg">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>SVG İndir</span>
+                    </button>
+                    <button id="btn-gif" class="btn-download btn-gif" style="display: none;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>GIF İndir</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SOL PANEL - QR kod ayarları -->
+            <section class="left">
+                <!-- Veri tipi + içerik bölümü -->
+                <div class="card tab-pane show" id="tab-website">
+                    <div class="card-head">
+                        <span class="step">1</span>
+                        <h3>Her Şeyi Karekod’a Dönüştür</h3>
+                    </div>
+                    <p class="hint" style="margin-bottom:12px;">Bir tip seç, içeriği gir — karekod anında oluşur.</p>
+
+                    <!-- Veri tipi seçimi -->
+                    <div class="qr-type-strip" id="qr-type-strip">
+                        <button type="button" class="qr-type-btn active" data-type="url"><span class="qt-ico"><i class="bi bi-link-45deg"></i></span><small>Link</small></button>
+                        <button type="button" class="qr-type-btn" data-type="text"><span class="qt-ico"><i class="bi bi-fonts"></i></span><small>Metin</small></button>
+                        <button type="button" class="qr-type-btn" data-type="wifi"><span class="qt-ico"><i class="bi bi-wifi"></i></span><small>Wi-Fi</small></button>
+                        <button type="button" class="qr-type-btn" data-type="vcard"><span class="qt-ico"><i class="bi bi-person-vcard"></i></span><small>Kartvizit</small></button>
+                        <button type="button" class="qr-type-btn" data-type="email"><span class="qt-ico"><i class="bi bi-envelope"></i></span><small>E-posta</small></button>
+                        <button type="button" class="qr-type-btn" data-type="sms"><span class="qt-ico"><i class="bi bi-chat-dots"></i></span><small>SMS</small></button>
+                        <button type="button" class="qr-type-btn" data-type="tel"><span class="qt-ico"><i class="bi bi-telephone"></i></span><small>Telefon</small></button>
+                        <button type="button" class="qr-type-btn" data-type="whatsapp"><span class="qt-ico"><i class="bi bi-whatsapp"></i></span><small>WhatsApp</small></button>
+                        <button type="button" class="qr-type-btn" data-type="geo"><span class="qt-ico"><i class="bi bi-geo-alt"></i></span><small>Konum</small></button>
+                    </div>
+
+                    <!-- Seçilen tipe göre dinamik alanlar -->
+                    <div id="qr-type-fields"></div>
+                </div>
+
+                <!-- Tasarım: Geliştirilmiş Bölüm -->
+                <div class="card">
+                    <div class="card-head">
+                        <span class="step">2</span>
+                        <h3>QR Tasarımı</h3>
+                    </div>
+
+                    <div class="design-grid">
+                        <!-- Ana Renkler bölümü -->
+                        <div class="design-section">
+                            <h4 class="section-title">Ana Renkler</h4>
+                            <div class="color-grid">
+                                <div class="color-field">
+                                    <label>QR Rengi</label>
+                                    <div class="color-input-group">
+                                        <input id="opt-color" type="color" value="#2e3e78" />
+                                        <input id="opt-color-text" type="text" value="#2e3e78" maxlength="7" />
+                                    </div>
+                                </div>
+                                <div class="color-field">
+                                    <label>Arka Plan</label>
+                                    <div class="color-input-group">
+                                        <input id="opt-bg-color" type="color" value="#f9e4ce" />
+                                        <input id="opt-bg-color-text" type="text" value="#f9e4ce" maxlength="7" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Şekil ve Boyut bölümü -->
+                        <div class="design-section">
+                            <h4 class="section-title">Şekil Ve Boyut Ayarla</h4>
+                            <div class="shape-size-grid">
+                                <div class="field">
+                                    <label>Nokta Şekli</label>
+                                    <select id="opt-shape">
+                                        <option value="square">Köşeli</option>
+                                        <option value="dots">Nokta</option>
+                                        <option value="rounded">Yuvarlak</option>
+                                        <option value="extra-rounded">Süper Yuvarlak</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Köşe Şekli</label>
+                                    <select id="opt-corner-shape">
+                                        <option value="square">Köşeli</option>
+                                        <option value="dot">Nokta</option>
+                                        <option value="rounded" selected>Yuvarlak</option>
+                                        <option value="extra-rounded">Süper Yuvarlak</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Boyut</label>
+                                    <select id="opt-size">
+                                        <option value="256">256px</option>
+                                        <option value="320">320px</option>
+                                        <option value="400" selected>400px</option>
+                                        <option value="512">512px</option>
+                                        <option value="1024">1024px (baskı)</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Hata Düzeltme</label>
+                                    <select id="opt-ec" title="Yüksek seviye = logo/hasara dayanıklı ama daha yoğun karekod">
+                                        <option value="L">Düşük (L · %7)</option>
+                                        <option value="M">Orta (M · %15)</option>
+                                        <option value="Q" selected>Yüksek (Q · %25)</option>
+                                        <option value="H">En Yüksek (H · %30)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logo bölümü -->
+                        <div class="design-section">
+                            <h4 class="section-title">Logo Ayarla</h4>
+                            <div class="logo-settings">
+                                <div class="logo-strip">
+                                    <!-- Logo yükleme butonu -->
+                                    <label class="upload">
+                                        <input id="logo-upload" type="file" accept="image/png,image/jpeg,image/svg+xml" />
+                                        <span>Yükle</span>
+                                    </label>
+
+                                    <!-- Önceden tanımlanmış logo butonları -->
+                                    <button class="logo-btn active" data-logo="">
+                                        <span class="no-logo">∅</span>
+                                        <small>Yok</small>
+                                    </button>
+
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/paypal.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/paypal.svg" alt="paypal" />
+                                        <small>PayPal</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="yt" />
+                                        <small>YouTube</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/binance.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/binance.svg" alt="binance" />
+                                        <small>Binance</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/steam.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/steam.svg" alt="steam" />
+                                        <small>Steam</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/whatsapp.svg" alt="wa" />
+                                        <small>WhatsApp</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="fb" />
+                                        <small>Facebook</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="ig" />
+                                        <small>Instagram</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="in" />
+                                        <small>LinkedIn</small>
+                                    </button>
+                                    <button class="logo-btn" data-logo="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg">
+                                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" alt="x" />
+                                        <small>X</small>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Animasyonlu GIF bölümü -->
+                        <div class="design-section">
+                            <h4 class="section-title">Ortaya Animasyonlu GIF</h4>
+                            <div class="gif-settings">
+                                <label class="upload" id="gif-upload-label">
+                                    <input id="gif-upload" type="file" accept="image/gif" />
+                                    <span>GIF Yükle</span>
+                                </label>
+                                <div id="gif-info" class="gif-info" style="display: none;">
+                                    <span id="gif-name" class="gif-name">—</span>
+                                    <button type="button" id="btn-gif-remove" class="gif-remove">Kaldır</button>
+                                </div>
+                            </div>
+                            <p class="hint">Yüklediğin GIF karekodun ortasında oynar. “GIF İndir” ile animasyonlu karekodu <b>.gif</b> olarak kaydedebilirsin.</p>
+                        </div>
+
+                        <!-- Frame Ayarları bölümü -->
+                        <div class="design-section">
+                            <h4 class="section-title">Çerçeve Ayarla</h4>
+                            <div class="frame-settings">
+                                <div class="grid-2">
+                                    <div class="field">
+                                        <label>Buton Yazısı</label>
+                                        <input id="opt-frame-text" type="text" value="SCAN ME" />
+                                    </div>
+                                    <div class="field">
+                                        <label>Metin Boyutu</label>
+                                        <select id="opt-frame-size">
+                                            <option value="14">14px</option>
+                                            <option value="16">16px</option>
+                                           
+                                            <option value="18">18px</option>
+                                            <option value="20" selected>20px</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid-2">
+                                    <div class="field">
+                                        <label>Çerçeve Kenar</label>
+                                        <select id="opt-frame-radius">
+                                            <option value="8">8px</option>
+                                            <option value="14">14px</option>
+                                            <option value="18" selected>18px</option>
+                                            <option value="22">22px</option>
+                                            <option value="30">30px</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Ana JavaScript dosyası -->
+    <script src="qrcode.js"></script>
+
+    <style>
+        /* ===== LACİVERT-KREM TEMA (arka plan paletine uyumlu) ===== */
+        :root {
+            --accent: #f9e4ce;                    /* krem ana vurgu */
+            --accent-2: #7e8fd6;                  /* açık lacivert (periwinkle) */
+            --accent-glow: rgba(249, 228, 206, 0.35);
+            --border: #2b3768;                    /* lacivert kenarlık */
+        }
+
+        /* TÜM KARTLARI DÜZ YAP */
+        .card,
+        .right.card,
+        .left .card,
+        .color-input-group input,
+        select,
+        input,
+        button {
+            border-radius: 0 !important;
+        }
+
+        /* HEADER - tam genişlik, köşesiz */
+        .topbar {
+            border-radius: 0 !important;
+            margin: 0 calc(-1 * clamp(12px, 3vw, 20px));
+            padding-left: clamp(12px, 3vw, 20px);
+            padding-right: clamp(12px, 3vw, 20px);
+            width: calc(100% + 2 * clamp(12px, 3vw, 20px));
+        }
+
+        .brand-wrapper {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .brand-link {
+            display: block;
+            line-height: 0;
+        }
+
+        .brand-img {
+            display: block;
+            width: clamp(150px, 18vw, 260px);
+            height: auto;
+            margin: 4px auto 2px;
+            filter: drop-shadow(0 0 14px rgba(249, 228, 206, 0.5))
+                    drop-shadow(0 4px 18px rgba(0, 0, 0, 0.55));
+            transition: filter .3s ease, transform .3s ease;
+        }
+
+        .brand-link:hover .brand-img {
+            filter: drop-shadow(0 0 22px rgba(249, 228, 206, 0.75))
+                    drop-shadow(0 4px 18px rgba(0, 0, 0, 0.55));
+            transform: translateY(-1px);
+        }
+
+        /* Sağ panel kartı düz */
+        .right.card.sticky {
+            border-radius: 0 !important;
+        }
+
+        /* Arka panel gölgeyi azalt */
+        .card {
+            box-shadow: none !important;
+        }
+
+        /* Input alanlarını dümdüz yap */
+        input, select, textarea {
+            border-radius: 0 !important;
+            outline: none !important;
+        }
+
+        /* QR ÖNİZLEME KARTINI YUVARLAK YAP */
+        .qr-card {
+            border-radius: 18px !important;
+            overflow: hidden;
+            background: #fff !important;
+        }
+
+        /* QR içindeki görüntü alanı */
+        .preview-wrap {
+            border-radius: 18px !important;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+           
+            padding: 20px;
+        }
+
+
+
+            /* Canvas ve placeholder pozisyon- BUNU KAPATIRSAN DAHA İYİ ONIZLEME */
+    /*        .preview-wrap canvas,
+            .preview-wrap img {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                transition: opacity 0.3s ease;
+            }*/
+
+            .preview-wrap canvas {
+                display: block;
+                max-width: calc(100% - 40px);
+                max-height: calc(100% - 40px);
+                width: auto;
+                height: auto;
+                object-fit: contain;
+            }
+
+            .preview-wrap img {
+                max-width: 60%;
+                max-height: 60%;
+                width: auto;
+                height: auto;
+            }
+
+        body {
+            background-color: #1a2340;
+            background-image: url('./assets/arkaplan.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* CAM + KOYU BLUR PANEL */
+        .card,
+        .right.card,
+        .left .card {
+            background: rgba(14, 20, 45, 0.55) !important;
+            backdrop-filter: blur(5px) saturate(140%) !important;
+            -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+            border: 1px solid rgba(249, 228, 206, 0.15) !important;
+            box-shadow: 0 0 30px rgba(0,0,0,0.6) !important;
+        }
+
+         /*   .right.card.sticky {
+                background: rgba(5, 8, 12, 0.70) !important;
+                backdrop-filter: blur(10px) saturate(160%) !important;
+                -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+            }*/
+
+        /* PROFESYONEL DARK BUTONLAR */
+        .download-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-download {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 20px;
+            background: linear-gradient(145deg, #f9e4ce, #f0d3b4);
+            border: 1px solid rgba(46, 62, 120, 0.35);
+            color: #2e3e78;
+            font-weight: 700;
+            letter-spacing: .2px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+            border-radius: 0 !important;
+        }
+
+            .btn-download:hover {
+                background: linear-gradient(145deg, #ffeeda, #f6dcc0);
+                border-color: rgba(46, 62, 120, 0.65);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+            }
+
+            .btn-download:active {
+                transform: translateY(0);
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            }
+
+            .btn-download svg {
+                flex-shrink: 0;
+            }
+
+        .btn-png:hover {
+            border-color: rgba(46, 62, 120, 0.8);
+        }
+
+        .btn-svg:hover {
+            border-color: rgba(46, 62, 120, 0.8);
+        }
+
+        /* ============================================================
+           EK CİLA — arka plan GIF'i, cam paneller ve kare görünüm korunur
+           ============================================================ */
+
+        /* Bölüm kartlarına hafif hover kenarı */
+        .design-section {
+            transition: border-color .25s ease, background .25s ease;
+        }
+        .design-section:hover {
+            border-color: rgba(120, 150, 200, 0.28);
+        }
+
+        /* Girdi & select odak halkası (kare görünüm bozulmadan) */
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        select:focus,
+        .color-input-group input[type="text"]:focus {
+            border-color: #7e8fd6 !important;
+            box-shadow: 0 0 0 3px rgba(126, 143, 214, 0.30) !important;
+        }
+
+        /* Select için özel ok işareti (krem) */
+        select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23f9e4ce' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 34px !important;
+            cursor: pointer;
+        }
+
+        /* Renk seçici kutusu etkileşimi */
+        input[type="color"] {
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        input[type="color"]:hover {
+            border-color: #7e8fd6;
+            box-shadow: 0 0 0 3px rgba(126, 143, 214, 0.22);
+        }
+
+        /* Logo butonlarına yumuşak geçiş + yeşil aktif çerçeve */
+        .logo-btn {
+            transition: transform .18s ease, border-color .18s ease, background .18s ease;
+        }
+        .logo-btn.active {
+            outline: 2px solid #f9e4ce !important;
+            background: rgba(249, 228, 206, 0.12) !important;
+        }
+        .logo-btn:hover {
+            border-color: #7e8fd6 !important;
+        }
+
+        /* Adım rozeti: lacivert kutu + krem yazı */
+        .step {
+            background: #2e3e78 !important;
+            color: #f9e4ce !important;
+            border: 1px solid rgba(249, 228, 206, 0.45) !important;
+            font-weight: 800 !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+        }
+
+        /* GIF alanı */
+        .gif-settings {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .gif-settings .upload {
+            min-width: 120px;
+            height: 42px;
+        }
+        .gif-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: rgba(15, 20, 28, 0.6);
+            border: 1px solid rgba(120, 150, 200, 0.22);
+        }
+        .gif-name {
+            font-size: 12px;
+            color: #cfe3ff;
+            max-width: 160px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .gif-remove {
+            background: transparent;
+            border: 1px solid rgba(255, 90, 90, 0.5) !important;
+            color: #ff8f8f;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+        .gif-remove:hover {
+            background: rgba(255, 90, 90, 0.12);
+            border-color: rgba(255, 90, 90, 0.8) !important;
+            color: #ffbcbc;
+        }
+
+        /* GIF indir butonu — lacivert vurgu */
+        .btn-gif:hover {
+            border-color: rgba(46, 62, 120, 0.8);
+        }
+
+        /* İndirme satırı 3 butonda da düzgün sarsın */
+        .download-row {
+            flex-wrap: wrap;
+        }
+        .download-row .btn-download {
+            min-width: 130px;
+        }
+        .btn-download span {
+            line-height: 1;
+        }
+        .btn-download:disabled {
+            opacity: .7;
+            cursor: progress;
+        }
+
+        /* ---- Başlık / etiket renklendirme (lacivert-krem) ---- */
+        .card-head h3 {
+            color: #f9e4ce;
+            letter-spacing: .3px;
+        }
+        .section-title {
+            color: #f4e6d2;
+        }
+        label {
+            color: #e9dcc6;
+        }
+        .hint {
+            color: #c7c0b2;
+        }
+
+        /* ---- Veri tipi şeridi ---- */
+        .qr-type-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(249, 228, 206, 0.25) transparent;
+        }
+        .qr-type-strip::-webkit-scrollbar { height: 5px; }
+        .qr-type-strip::-webkit-scrollbar-thumb {
+            background: rgba(249, 228, 206, 0.25);
+        }
+        .qr-type-btn {
+            flex: 0 0 auto;
+            min-width: 70px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 9px 10px;
+            background: rgba(14, 20, 45, 0.55);
+            border: 1px solid rgba(249, 228, 206, 0.14);
+            color: #e9dcc6;
+            cursor: pointer;
+            transition: all .18s ease;
+        }
+        .qr-type-btn .qt-ico {
+            font-size: 18px;
+            line-height: 1;
+        }
+        .qr-type-btn small {
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .qr-type-btn:hover {
+            border-color: #7e8fd6;
+            transform: translateY(-2px);
+        }
+        .qr-type-btn.active {
+            outline: 2px solid #f9e4ce;
+            background: rgba(249, 228, 206, 0.12);
+            color: #fff;
+        }
+
+        /* ---- Textarea (yeni alanlar) ---- */
+        textarea {
+            background: #0f141c;
+            color: #e8f2ff;
+            border: 1px solid #2a3a53;
+            padding: 10px 12px;
+            border-radius: 0 !important;
+            outline: none;
+            font-family: inherit;
+            font-size: 15px;
+            width: 100%;
+            resize: vertical;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        textarea:focus {
+            border-color: #7e8fd6 !important;
+            box-shadow: 0 0 0 3px rgba(126, 143, 214, 0.30) !important;
+        }
+
+        /* ---- Gizli ağ checkbox satırı ---- */
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #e9dcc6;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .check-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #7e8fd6;
+            cursor: pointer;
+        }
+
+        /* ---- Girdi alanlarına özen (lacivert cam + krem yazı) ---- */
+        input[type="text"],
+        input[type="url"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="number"],
+        input[type="password"],
+        select,
+        textarea {
+            background: rgba(18, 26, 58, 0.7) !important;
+            color: #f6ecdd !important;
+            border: 1px solid rgba(249, 228, 206, 0.20) !important;
+            padding: 12px 14px !important;
+            font-size: 15px !important;
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35) !important;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease !important;
+        }
+        input[type="text"]:hover,
+        input[type="url"]:hover,
+        input[type="tel"]:hover,
+        input[type="email"]:hover,
+        select:hover,
+        textarea:hover {
+            border-color: rgba(249, 228, 206, 0.38) !important;
+        }
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(246, 236, 221, 0.42);
+        }
+        /* Hex renk kutuları biraz daha kompakt dursun */
+        .color-input-group input[type="text"] {
+            padding: 10px 12px !important;
+            color: #f6ecdd !important;
+        }
+
+        /* Veri tipi ikon boyutu */
+        .qr-type-btn .qt-ico {
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 22px;
+        }
+        .qr-type-btn.active .qt-ico { color: #f9e4ce; }
+        .qr-type-btn .bi { line-height: 1; }
+        .qr-type-btn[data-type="whatsapp"].active .qt-ico { color: #25d366; }
+    </style>
+</body>
+</html>

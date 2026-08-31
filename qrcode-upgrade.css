@@ -1,0 +1,79 @@
+﻿/* --- MODERN UPGRADE PACK --- */
+
+/* Smoother gradients */
+body {
+    background: radial-gradient(1600px 1000px at 70% -30%, #222b38 0%, #0b0f14 60%) no-repeat;
+}
+
+/* Card Glass Look Upgrade */
+.card {
+    background: rgba(25, 32, 42, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(120,140,165,0.18);
+    transition: 0.25s;
+}
+
+    .card:hover {
+        border-color: rgba(150,180,220,0.35);
+        transform: translateY(-2px);
+    }
+
+/* Inputs & Selects */
+input[type="text"], input[type="url"], select {
+    background: rgba(15, 20, 28, 0.75);
+    border: 1px solid rgba(90,110,140,0.28);
+    font-weight: 500;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+    input:focus, select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(79, 140, 255, .35);
+    }
+
+/* Color Input styling */
+input[type="color"] {
+    border-radius: 10px;
+    padding: 2px;
+    background: #0e131a;
+    border: 1px solid #33475d;
+}
+
+/* Logo Buttons */
+.logo-btn {
+    background: #11161d;
+    border: 1px solid #283446;
+    transition: .25s;
+}
+
+    .logo-btn:hover {
+        transform: translateY(-3px) scale(1.03);
+        border-color: var(--accent);
+    }
+
+    .logo-btn.active {
+        border-color: var(--accent);
+        background: #1a2535;
+        box-shadow: 0 0 12px rgba(79,140,255,0.4);
+    }
+
+/* Preview Card Upgrade */
+.qr-card {
+    background: #0e141c;
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 18px 40px rgba(0,0,0,0.55);
+}
+
+.preview-wrap {
+    background: white;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+/* Download Buttons Glow */
+#btn-png:hover, #btn-svg:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}

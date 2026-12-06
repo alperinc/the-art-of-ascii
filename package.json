@@ -1,0 +1,39 @@
+{
+  "name": "peekmarket",
+  "version": "0.7.1",
+  "description": "PeekMarket - image to bitmap, dithering and vector tool",
+  "productName": "PeekMarket",
+  "private": true,
+  "scripts": {
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "preview": "node scripts/serve-dist.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "dependencies": {
+    "@quasar/extras": "1.16.12",
+    "axios": "1.7.7",
+    "file-saver": "^2.0.5",
+    "firebase": "10.13.1",
+    "imagetracerjs": "1.2.6",
+    "jszip": "3.10.1",
+    "piexifjs": "^1.0.6",
+    "quasar": "2.16.9",
+    "vue": "3.4.38",
+    "vue-router": "4.4.3",
+    "vuex": "4.0.2"
+  },
+  "devDependencies": {
+    "@quasar/app-vite": "^1.11.0",
+    "autoprefixer": "^10.7.1",
+    "sass": "1.77.8",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">= 14.19",
+    "npm": ">= 6.13.4"
+  },
+  "overrides": {
+    "caniuse-lite": "1.0.30001651"
+  }
+}

@@ -1,0 +1,108 @@
+/* Shared layout of the PeekMarket tool pages that are not recovered code (ASCII, MOTION).
+   Mirrors the sidebar / stage layout of the black-and-white and colour pages. Every rule is
+   scoped under .tool-page so it cannot leak into the recovered pages. */
+.tool-page,
+.tool-page .layout-container {
+  font-family: Space Grotesk, sans-serif;
+}
+.tool-page .layout-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  max-width: 1920px;
+  margin: auto;
+}
+.tool-page .sidebar {
+  flex: 0 0 300px;
+  padding-left: 30px;
+  margin-left: 30px;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: black transparent;
+}
+.tool-page .main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  min-width: 0;
+}
+.tool-page .drop-zone {
+  width: 100%;
+  height: 100%;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  overflow: hidden;
+}
+.tool-page .drop-zone.drag-over {
+  outline: 4px dashed #00cecb;
+  outline-offset: -12px;
+}
+.tool-page .dragndroptitle {
+  font-size: 18px;
+}
+.tool-page .stage-canvas {
+  display: block;
+}
+.tool-page .logo_title {
+  padding-left: 12px;
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 24px;
+  line-height: 1em;
+}
+.tool-page .slider_title {
+  color: #000;
+  margin-bottom: 3px;
+  font-weight: 600;
+  font-size: 18px;
+  padding-left: 12px;
+}
+.tool-page .toolbar_item {
+  margin-top: 7px;
+}
+.tool-page .spacer {
+  height: 20px;
+}
+.tool-page .stats {
+  margin-top: 10px;
+  padding-left: 12px;
+  font-size: 13px;
+  color: #666;
+}
+.tool-page .custom-input {
+  width: 100%;
+  border: 4px solid #000;
+  border-radius: 7px;
+  padding: 4px 12px;
+  font-size: 18px;
+  font-family: ui-monospace, Consolas, monospace;
+  outline: none;
+}
+.tool-page .export-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 10px;
+  row-gap: 7px;
+  margin-bottom: 7px;
+}
+.tool-page .copyright {
+  position: fixed;
+  font-size: 14px;
+  right: 0;
+  bottom: 0;
+  color: #666;
+  background-color: #fffc;
+  padding: 5px 10px;
+  border-radius: 5px;
+  z-index: 1000;
+}

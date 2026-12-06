@@ -1,0 +1,115 @@
+{
+  "env": {
+    "node": "v26.1.0",
+    "platform": "win32 x64",
+    "cpu": "AMD Ryzen 5 3600X 6-Core Processor             "
+  },
+  "tone:start1.jpg": {
+    "grid": "160×67",
+    "source": "1500×1072",
+    "mineConvertMs": 0.6628,
+    "mineFullPipelineMs": 18.3807,
+    "mineMemory": "315 KB",
+    "error": {
+      "mine-none": {
+        "perceived": 0.0128,
+        "cell": 0.0314
+      },
+      "mine-fs": {
+        "perceived": 0.0069,
+        "cell": 0.0366
+      },
+      "mine-atkinson": {
+        "perceived": 0.0086,
+        "cell": 0.0333
+      },
+      "mine-bayer": {
+        "perceived": 0.0114,
+        "cell": 0.0381
+      },
+      "ref-by-index": {
+        "perceived": 0.0673,
+        "cell": 0.0777
+      },
+      "ref-bayer4x4": {
+        "perceived": 0.1005,
+        "cell": 0.1063
+      }
+    },
+    "refConvertMs": 2.8104,
+    "refMemory": "1202 KB"
+  },
+  "tone:start.jpg": {
+    "grid": "160×94",
+    "source": "1024×1024",
+    "mineConvertMs": 0.8616,
+    "mineFullPipelineMs": 11.6197,
+    "mineMemory": "439 KB",
+    "error": {
+      "mine-none": {
+        "perceived": 0.0062,
+        "cell": 0.0153
+      },
+      "mine-fs": {
+        "perceived": 0.0035,
+        "cell": 0.0177
+      },
+      "mine-atkinson": {
+        "perceived": 0.0043,
+        "cell": 0.0162
+      },
+      "mine-bayer": {
+        "perceived": 0.0084,
+        "cell": 0.0208
+      },
+      "ref-by-index": {
+        "perceived": 0.0273,
+        "cell": 0.0363
+      },
+      "ref-bayer4x4": {
+        "perceived": 0.044,
+        "cell": 0.0485
+      }
+    },
+    "refConvertMs": 4.2397,
+    "refMemory": "1490 KB"
+  },
+  "tone:gradient": {
+    "mine-none": {
+      "perceived": 0.0311,
+      "cell": 0.0352
+    },
+    "mine-fs": {
+      "perceived": 0.0075,
+      "cell": 0.0458
+    },
+    "ref-by-index": {
+      "perceived": 0.0795,
+      "cell": 0.0821
+    }
+  },
+  "shape": {
+    "grid": "160×94",
+    "mineMs": 27.551,
+    "refMs": 54.5159,
+    "refInput": "1280×1128"
+  },
+  "shapeSanity": {
+    "flatRamp": "  .:_-\"\"=?c)3ZZ5ERB@@",
+    "densityInversions": 0,
+    "strokes": {
+      "vertical": "|",
+      "horizontal": "-",
+      "slash": "/",
+      "backslash": "\\",
+      "underline": "_"
+    }
+  },
+  "svg": {
+    "grid": "160×67",
+    "monoPerRow": "17 KB",
+    "monoPerChar": "1176 KB",
+    "colorPerRow": "314 KB",
+    "colorPerChar": "1176 KB"
+  }
+}

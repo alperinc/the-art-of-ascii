@@ -1,0 +1,588 @@
+{
+ "image": "public/start.jpg 1024x1024",
+ "sources": [
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:still",
+   "msPerFrame": 0,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:drift",
+   "msPerFrame": 0.182,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:wave",
+   "msPerFrame": 0.561,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:ripple",
+   "msPerFrame": 0.868,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:glint",
+   "msPerFrame": 0.146,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:breathe",
+   "msPerFrame": 0.195,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:scan",
+   "msPerFrame": 0.553,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:decode",
+   "msPerFrame": 0.089,
+   "seam": 0,
+   "baseSampleMs": 18.78
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 33,
+   "source": "plasma",
+   "msPerFrame": 0.266,
+   "seam": 0
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 33,
+   "source": "tunnel",
+   "msPerFrame": 0.178,
+   "seam": 0
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 100,
+   "rows": 33,
+   "source": "torus",
+   "msPerFrame": 0.484,
+   "seam": 0
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:still",
+   "msPerFrame": 0,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:drift",
+   "msPerFrame": 1.256,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:wave",
+   "msPerFrame": 2.107,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:ripple",
+   "msPerFrame": 3.381,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:glint",
+   "msPerFrame": 0.842,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:breathe",
+   "msPerFrame": 0.648,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:scan",
+   "msPerFrame": 2.004,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:decode",
+   "msPerFrame": 0.394,
+   "seam": 0,
+   "baseSampleMs": 13.19
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 66,
+   "source": "plasma",
+   "msPerFrame": 1.067,
+   "seam": 0
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 66,
+   "source": "tunnel",
+   "msPerFrame": 0.693,
+   "seam": 0
+  },
+  {
+   "grid": "tone 1x1",
+   "cols": 200,
+   "rows": 66,
+   "source": "torus",
+   "msPerFrame": 1.981,
+   "seam": 0
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:still",
+   "msPerFrame": 0,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:drift",
+   "msPerFrame": 2.125,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:wave",
+   "msPerFrame": 3.431,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:ripple",
+   "msPerFrame": 5.257,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:glint",
+   "msPerFrame": 1.035,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:breathe",
+   "msPerFrame": 0.853,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:scan",
+   "msPerFrame": 3.384,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:decode",
+   "msPerFrame": 0.377,
+   "seam": 0,
+   "baseSampleMs": 18.89
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 33,
+   "source": "plasma",
+   "msPerFrame": 2.347,
+   "seam": 0
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 33,
+   "source": "tunnel",
+   "msPerFrame": 1.38,
+   "seam": 0
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 100,
+   "rows": 33,
+   "source": "torus",
+   "msPerFrame": 5.07,
+   "seam": 0
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:still",
+   "msPerFrame": 0,
+   "seam": 0,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:drift",
+   "msPerFrame": 7.975,
+   "seam": 0,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:wave",
+   "msPerFrame": 13.328,
+   "seam": 5.0133508455729725e-16,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:ripple",
+   "msPerFrame": 21.194,
+   "seam": 0,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:glint",
+   "msPerFrame": 4.117,
+   "seam": 0,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:breathe",
+   "msPerFrame": 3.328,
+   "seam": 0,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:scan",
+   "msPerFrame": 13.323,
+   "seam": 0,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:decode",
+   "msPerFrame": 1.505,
+   "seam": 0,
+   "baseSampleMs": 14.82
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 66,
+   "source": "plasma",
+   "msPerFrame": 9.33,
+   "seam": 0
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 66,
+   "source": "tunnel",
+   "msPerFrame": 5.419,
+   "seam": 0
+  },
+  {
+   "grid": "shape 3x4",
+   "cols": 200,
+   "rows": 66,
+   "source": "torus",
+   "msPerFrame": 20.178,
+   "seam": 0
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:still",
+   "msPerFrame": 0,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:drift",
+   "msPerFrame": 1.321,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:wave",
+   "msPerFrame": 2.302,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:ripple",
+   "msPerFrame": 3.645,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:glint",
+   "msPerFrame": 0.712,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:breathe",
+   "msPerFrame": 0.569,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:scan",
+   "msPerFrame": 2.39,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 59,
+   "source": "image:decode",
+   "msPerFrame": 0.282,
+   "seam": 0,
+   "baseSampleMs": 12.02
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 33,
+   "source": "plasma",
+   "msPerFrame": 1.649,
+   "seam": 0
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 33,
+   "source": "tunnel",
+   "msPerFrame": 0.982,
+   "seam": 0
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 100,
+   "rows": 33,
+   "source": "torus",
+   "msPerFrame": 3.334,
+   "seam": 0
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:still",
+   "msPerFrame": 0,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:drift",
+   "msPerFrame": 6.001,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:wave",
+   "msPerFrame": 9.13,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:ripple",
+   "msPerFrame": 14.826,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:glint",
+   "msPerFrame": 2.92,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:breathe",
+   "msPerFrame": 2.35,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:scan",
+   "msPerFrame": 9.051,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 117,
+   "source": "image:decode",
+   "msPerFrame": 1.147,
+   "seam": 0,
+   "baseSampleMs": 13.77
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 66,
+   "source": "plasma",
+   "msPerFrame": 6.535,
+   "seam": 0
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 66,
+   "source": "tunnel",
+   "msPerFrame": 3.816,
+   "seam": 0
+  },
+  {
+   "grid": "braille 2x4",
+   "cols": 200,
+   "rows": 66,
+   "source": "torus",
+   "msPerFrame": 13.406,
+   "seam": 0
+  }
+ ],
+ "gif": {
+  "frames": 60,
+  "size": "960x540",
+  "msPerFrame": 10,
+  "kb": 2792,
+  "loopCs": 400
+ }
+}

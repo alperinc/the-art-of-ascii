@@ -1,0 +1,156 @@
+{
+  "pricing": {
+    "sizeThreshold": 2000,
+    "downloadPrices": {
+      "svg": 2,
+      "png": 0,
+      "jpg": 0
+    },
+    "largeSizePrices": {
+      "png": 1,
+      "jpg": 1
+    },
+    "unregisteredLimits": {
+      "svg": 0,
+      "png": 3,
+      "jpg": 3
+    },
+    "batchPrices": {
+      "svg": 2,
+      "png": 1,
+      "jpg": 1,
+      "jpeg": 1
+    },
+    "batchDiscounts": {
+      "svg": [
+        {
+          "files": 20,
+          "discount": 2
+        },
+        {
+          "files": 50,
+          "discount": 6
+        },
+        {
+          "files": 100,
+          "discount": 15
+        },
+        {
+          "files": 200,
+          "discount": 35
+        }
+      ],
+      "png": [
+        {
+          "files": 10,
+          "discount": 0
+        },
+        {
+          "files": 25,
+          "discount": 0
+        },
+        {
+          "files": 50,
+          "discount": 0
+        }
+      ],
+      "jpg": [
+        {
+          "files": 10,
+          "discount": 0
+        },
+        {
+          "files": 25,
+          "discount": 0
+        },
+        {
+          "files": 50,
+          "discount": 0
+        }
+      ]
+    },
+    "monochromeBatchPrices": {
+      "svg": 1,
+      "png": 0,
+      "jpg": 0,
+      "jpeg": 0
+    },
+    "monochromeBatchDiscounts": {
+      "svg": [
+        {
+          "files": 10,
+          "discount": 0
+        },
+        {
+          "files": 25,
+          "discount": 0
+        },
+        {
+          "files": 50,
+          "discount": 0
+        }
+      ],
+      "png": [
+        {
+          "files": 10,
+          "discount": 0
+        },
+        {
+          "files": 25,
+          "discount": 0
+        },
+        {
+          "files": 50,
+          "discount": 0
+        }
+      ],
+      "jpg": [
+        {
+          "files": 10,
+          "discount": 0
+        },
+        {
+          "files": 25,
+          "discount": 0
+        },
+        {
+          "files": 50,
+          "discount": 0
+        }
+      ]
+    }
+  },
+  "settings": {
+    "batch_black": "1",
+    "batch_color": "1",
+    "watermark_opacity": "6",
+    "batchpass": "LOCALBATCH",
+    "project_page": "https://example.com/peekmarket/credits",
+    "project_social": "https://example.com/peekmarket/social",
+    "guides_url": "https://example.com/peekmarket/guides",
+    "slogan_url": "https://example.com/peekmarket",
+    "dithering_preview": "0"
+  },
+  "newUser": {
+    "credits": 10,
+    "await": 0,
+    "batch": 0
+  },
+  "feedbackReward": 5,
+  "codes": {
+    "LOCAL100": {
+      "credits": 100,
+      "uses": 0,
+      "maxUses": 0
+    }
+  },
+  "content": {
+    "info": "<div style=\"line-height:1.6\"><h3 style=\"font-weight:400\">PeekMarket</h3><p>Convert any PNG, JPG or WEBP image into a pixelated bitmap, a dithered colour image or a vector SVG.</p><p><b>Local development:</b> you are running against the local mock API (server/api.mjs). Sign in creates a local user with 10 credits. Credit code: <code>LOCAL100</code>. Batch access code: <code>LOCALBATCH</code>.</p></div>",
+    "overview": "<p>Black &amp; white mode: size, threshold and 11 dithering methods; export SVG, PNG or JPG.</p><p>Colour mode: dithering with custom or generated palettes; export SVG, PNG or JPG.</p>",
+    "promotion": "<p>Promotion content placeholder.</p>",
+    "termofuse": "<p>Terms of use placeholder.</p>",
+    "policy": "<p>Privacy policy placeholder.</p>"
+  },
+  "users": [],
+  "feedbacks": []
+}

@@ -1,6 +1,6 @@
 {
   "name": "peekmarket",
-  "version": "0.7.1",
+  "version": "0.10.1",
   "description": "PeekMarket - image to bitmap, dithering and vector tool",
   "productName": "PeekMarket",
   "private": true,

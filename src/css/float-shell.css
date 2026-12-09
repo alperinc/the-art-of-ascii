@@ -1,0 +1,255 @@
+/* PeekMarket "Floating" interface (dark). Builds on pipeline-shell.css (the shell is .pm-shell.pm-float):
+   the window is the workspace, the bars float over it (src/components/FloatBar.vue) and the page's
+   settings card floats on the right. Each page keeps its own controls; here they only get dark colours.
+   Every rule is scoped under .pm-float (or body.pm-float-on for Quasar menus), so the light and
+   classic interfaces are unchanged. */
+.pm-float {
+  --fl-accent: #2dd4bf;
+  --fl-on-accent: #04201c;
+  --fl-ws: #1b1b1e;
+  --fl-grid: rgba(255, 255, 255, 0.035);
+  --fl-pill: #2a2a2e;
+  --fl-pill-hi: #38383e;
+  --fl-panel: #232327;
+  --fl-field: #2f2f34;
+  --fl-line: #3a3a41;
+  --fl-text: #f2f2f3;
+  --fl-muted: #9a9aa2;
+  --fl-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  position: relative;
+  background-color: var(--fl-ws);
+  background-image: linear-gradient(var(--fl-grid) 1px, transparent 1px), linear-gradient(90deg, var(--fl-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--fl-text);
+}
+.pm-float .pm-view {
+  position: absolute;
+  inset: 0;
+}
+
+/* workspace: the preview fills the window between the bars; the settings card floats on the right */
+.pm-float .q-page .layout-container {
+  position: relative;
+  flex-direction: row;
+  gap: 0;
+  padding: 96px 392px 122px 28px;
+}
+.pm-float .q-page .main-content {
+  background: transparent;
+  border: 0;
+  border-radius: 16px;
+}
+.pm-float .q-page .sidebar {
+  position: absolute;
+  right: 24px;
+  top: 92px;
+  bottom: 24px;
+  width: 344px;
+  height: auto;
+  flex: none;
+  background: var(--fl-panel);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: var(--fl-shadow);
+  z-index: 10;
+}
+.pm-float .q-page .sidebar > .q-card {
+  background: transparent;
+  color: var(--fl-text);
+  scrollbar-color: var(--fl-line) transparent;
+}
+
+/* text */
+.pm-float .q-page,
+.pm-float .q-page .sidebar,
+.pm-float .q-page .slider_title,
+.pm-float .q-page .chain-title,
+.pm-float .q-page .control_title,
+.pm-float .q-page .dragndroptitle,
+.pm-float .q-page .pm-step-head h2,
+.pm-float .q-page .pm-input legend {
+  color: var(--fl-text) !important;
+}
+.pm-float .q-page .pm-step-head span,
+.pm-float .q-page .stats,
+.pm-float .q-page .pm-trail {
+  color: var(--fl-muted) !important;
+}
+.pm-float .q-page .pm-section {
+  border-top-color: var(--fl-line);
+  color: var(--fl-accent);
+}
+
+/* sliders */
+.pm-float .q-page .slider_item {
+  border-color: var(--fl-line) !important;
+  background: var(--fl-field);
+}
+.pm-float .q-page .slider_item span {
+  color: var(--fl-text) !important;
+}
+.pm-float .q-page .q-slider__track {
+  background: var(--fl-line) !important;
+}
+.pm-float .q-page .q-slider__selection,
+.pm-float .q-page .q-slider__thumb {
+  color: var(--fl-accent) !important;
+  background: var(--fl-accent);
+}
+.pm-float .q-page .q-slider__thumb {
+  background: transparent;
+}
+.pm-float .q-page .q-slider__thumb-shape path,
+.pm-float .q-page .q-slider__thumb-shape {
+  fill: var(--fl-accent) !important;
+  color: var(--fl-accent) !important;
+}
+
+/* dropdowns (the field; its menu opens outside the shell, see body.pm-float-on below) */
+.pm-float .q-page .custom-dropdown,
+.pm-float .q-page .custom-dropdown .q-field__control {
+  background: var(--fl-field) !important;
+}
+.pm-float .q-page .custom-dropdown {
+  box-shadow: inset 0 0 0 1px var(--fl-line);
+}
+body.pm-float-on .custom-dropdown-popup,
+body.pm-float-on .custom-dropdown-popup .q-virtual-scroll__content {
+  background: var(--fl-panel, #232327) !important;
+}
+body.pm-float-on .custom-dropdown-popup .dropdown-option {
+  background: #232327 !important;
+  color: #f2f2f3 !important;
+}
+body.pm-float-on .custom-dropdown-popup .dropdown-option:hover,
+body.pm-float-on .custom-dropdown-popup .q-manual-focusable--focused {
+  background: #38383e !important;
+}
+body.pm-float-on .custom-dropdown-popup .selected-dot {
+  color: #2dd4bf !important;
+}
+
+/* buttons: dark by default, the "inverse" (light) ones stay light */
+.pm-float .q-page .wide-block {
+  background-color: var(--fl-field);
+  border-color: var(--fl-line) !important;
+  color: var(--fl-text);
+}
+.pm-float .q-page .wide-block.inverse-colors {
+  background-color: var(--fl-text);
+  border-color: var(--fl-text) !important;
+  color: #111;
+}
+
+/* input switch and "made from" choice */
+.pm-float .q-page .chain-switch {
+  border-color: var(--fl-line);
+}
+.pm-float .q-page .chain-option {
+  background: var(--fl-field);
+  color: var(--fl-text);
+}
+.pm-float .q-page .chain-option + .chain-option {
+  border-left-color: var(--fl-line);
+}
+.pm-float .q-page .chain-option.is-active {
+  background: var(--fl-accent);
+  color: var(--fl-on-accent);
+}
+.pm-float .q-page .pm-input label {
+  border-color: var(--fl-line);
+}
+.pm-float .q-page .pm-input label.is-on {
+  border-color: var(--fl-accent);
+  background: rgba(45, 212, 191, 0.12);
+}
+.pm-float .q-page .pm-input input {
+  accent-color: var(--fl-accent);
+}
+
+/* text fields */
+.pm-float .q-page .custom-input,
+.pm-float .q-page textarea,
+.pm-float .q-page input[type="text"],
+.pm-float .q-page input[type="number"] {
+  background: var(--fl-field);
+  color: var(--fl-text);
+  border-color: var(--fl-line) !important;
+}
+
+/* "Continue to …" at the bottom of the card */
+.pm-float .q-page .pm-continue {
+  background: linear-gradient(rgba(35, 35, 39, 0), var(--fl-panel) 14px);
+}
+.pm-float .q-page .pm-continue button {
+  background: var(--fl-accent);
+  border: 0;
+  border-radius: 999px;
+  color: var(--fl-on-accent);
+}
+.pm-float .q-page .pm-continue button svg {
+  stroke: var(--fl-on-accent);
+}
+.pm-float .q-page .pm-continue button.pm-continue-alt {
+  background: transparent;
+  color: var(--fl-muted);
+}
+
+/* drag & drop outline */
+.pm-float .q-page .drop-zone.drag-over {
+  outline-color: var(--fl-accent);
+}
+
+/* phone and narrow tablet: header on top, preview, then the card; the chain stays at the bottom */
+@media (max-width: 860px) {
+  .pm-float {
+    min-height: 100vh;
+  }
+  .pm-float .pm-view {
+    position: static;
+  }
+  .pm-float .q-page .layout-container {
+    flex-direction: column-reverse;
+    padding: 0 12px 120px;
+  }
+  .pm-float .q-page .main-content {
+    box-shadow: 0 6px 0 0 var(--fl-ws);
+    background: var(--fl-ws);
+  }
+  .pm-float .q-page .sidebar {
+    position: static;
+    width: 100%;
+    z-index: auto;
+  }
+  /* keep "Continue to …" above the chain bar fixed at the bottom */
+  .pm-float .q-page .pm-continue {
+    bottom: 86px;
+  }
+}
+
+/* the stage behind the picture: let the workspace show through */
+.pm-float .q-page .drop-zone {
+  background-color: transparent !important;
+}
+/* COLOR: caption of the auto-palette switch (added by pipeline-shell.css) */
+.pm-float .q-page .palette-mode-toggle::after {
+  color: var(--fl-text);
+}
+
+/* DRAW: tool buttons, character chips and colour well */
+.pm-float .q-page .draw-tool,
+.pm-float .q-page .draw-chip,
+.pm-float .q-page .draw-color {
+  background: var(--fl-field);
+  color: var(--fl-text);
+  border-color: var(--fl-line);
+}
+.pm-float .q-page .draw-tool.is-on,
+.pm-float .q-page .draw-chip.is-on {
+  background: var(--fl-accent);
+  color: var(--fl-on-accent);
+  border-color: var(--fl-accent);
+}
+.pm-float .q-page .draw-hint {
+  color: var(--fl-muted);
+}

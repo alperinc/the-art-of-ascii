@@ -63,6 +63,16 @@ MOTION test durumu: 60 kaynak × görünüm birleşimi, 8 efekt + 3 üreteç dö
 - DRAW (zincirde 03), TYPE, LINE, ADJUST (Tools menüsü) ayrı sayfalar olarak eklendi; ortak ızgara `src/utils/grid.js`.
 - Izgara → MOTION geçişi ton haritasına çevrildi (karakterler korunuyor; ölçümler CHANGELOG 0.7.0).
 
+## Aşama 9: Koyu yüzen araçlar arayüzü (v0.8.0)
+
+- Tasarım tuvalinde dört tur daha (A–F, G1–G6, N1–N2, F1–F2); kullanıcı F2'yi (koyu, yüzen araçlar) seçti.
+- Koyu arayüz varsayılan; Light (Pipeline) ve Classic bir düğmeyle geri gelir.
+
+## Aşama 10: Light arayüzü İsviçre stilinde (v0.9.0)
+
+- Kullanıcı Light arayüzünün yerleşimini beğendi. Yalnız yazı tipi/renk (8), yerleşimi koruyan stiller (8) ve 5. stilin
+  çeşitleri (6) ekran görüntüsüyle karşılaştırıldı. 5. stil ("İsviçre / editoryal") uygulandı; Light yeniden varsayılan.
+
 ## Özellik test durumu (yerel, tarayıcıda)
 
 | Özellik | Durum |
@@ -89,6 +99,16 @@ MOTION test durumu: 60 kaynak × görünüm birleşimi, 8 efekt + 3 üreteç dö
 | Pipeline ayar kartı: başlıklar, Continue ile B&W → ASCII → MOTION, girdi kartları, klasik arayüz değişmedi | ✅ |
 | Pipeline arayüzü telefon (375×812) ve tablet (768×1024) genişliğinde, mobil öykünme | ✅ |
 | Pipeline arayüzü gerçek telefonda (dokunmatik) | ⚠️ test edilmedi |
+| Koyu arayüz: sekiz sayfa, menüler, arayüz geçişleri, 375×812 mobil öykünme, üretim derlemesi | ✅ |
+| Koyu arayüz gerçek telefonda (dokunmatik) | ⚠️ test edilmedi |
+| İsviçre stili: sekiz sayfa, Tools menüsü, arayüz geçişleri, 375×812 mobil öykünme, üretim derlemesi | ✅ |
+| İsviçre stili: toplu işlem / palet / geri bildirim pencereleri | ⚠️ eski Light görünümünde |
+| Light başlığında Info (sekiz sayfa), FREE yazılarının ve INFO boşluklarının gizlenmesi, Dark/Classic değişmedi | ✅ |
+| Tekrarlanan başlıkların gizlenmesi, DRAW karakter düğmeleri, MOTION GIF/VIDEO hizası | ✅ |
+| Light: Edit palettes penceresi ayar kartının yanında (1440×900) | ✅ telefonda ayrıca bakılmadı |
+| MOTION Image · as is: COLOR → MOTION renkli canlanma, efektler, ASCII → MOTION değişmedi | ✅ |
+| Otomatik QA turu (v0.10.1): 7 resim, 13 zincir, 13×8 MOTION, bütün menü/kaydırıcılar, DRAW araçları, 25 dışa aktarma, telefon, Dark/Classic | ✅ son turda bulgu yok |
+| Gerçek dokunmatik cihaz, Safari / Firefox | ⚠️ test edilmedi (yalnız Chrome) |
 | DRAW / TYPE / LINE / ADJUST: temel işlevler, zincir geçişleri, 375×812 öykünme, üretim derlemesi | ✅ |
 | Izgara → MOTION karakter korunumu (TYPE 7 stil, ASCII, LINE) | ✅ v0.7.1: görünür hücrelerin tamamı |
 | DRAW'da dokunmatik çizim (gerçek cihaz), LINE süre ölçümü | ⚠️ test edilmedi |

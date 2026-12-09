@@ -20,7 +20,7 @@ export default {
   props: { mode: { type: String, required: true } },
   computed: {
     pipeline() {
-      return this.pmUi() === "pipeline";
+      return this.pmUi() !== "classic";
     },
     label() {
       return MODE_LABELS[this.mode] || this.mode.toUpperCase();

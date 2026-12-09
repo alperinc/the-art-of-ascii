@@ -18,7 +18,7 @@
           <input type="file" hidden ref="fileInput" accept="image/*" @change="onFileInput" />
 
           <PmSection label="Text" />
-          <span class="slider_title">TEXT:</span>
+          <span class="slider_title pm-dup">TEXT:</span>
           <textarea v-model="text" class="custom-input type-text" rows="3" spellcheck="false" aria-label="Text to letter" @input="schedule"></textarea>
 
           <PmSection label="Letters" />
@@ -38,7 +38,7 @@
 
           <PmSection label="Style" />
           <div class="toolbar_item">
-            <span class="slider_title">STYLE:</span>
+            <span class="slider_title pm-dup">STYLE:</span>
             <CustomDropdown v-model="style" :options="styleOptions" @change="schedule" />
           </div>
           <div v-if="usesFill" class="toolbar_item">
@@ -57,11 +57,11 @@
           <div v-if="stats" class="stats">{{ stats }}</div>
 
           <div class="spacer" style="height: 24px"></div>
-          <CustomButton :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
+          <CustomButton class="pm-own-info" :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
           <template v-if="grid">
             <PmSection label="Export" />
             <div class="export-grid">
-              <CustomButton :clickAction="downloadTxt" upperText="EXPORT" buttonText="TXT" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
+              <CustomButton class="pm-dup" :clickAction="downloadTxt" upperText="EXPORT" buttonText="TXT" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton :clickAction="copyText" upperText="CLIPBOARD" buttonText="COPY" iconName :isInverted="true" />
               <CustomButton :clickAction="downloadHtml" buttonText="HTML" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton :clickAction="downloadSvg" buttonText="SVG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />

@@ -39,27 +39,27 @@
 
           <PmSection label="Look" />
           <div class="toolbar_item">
-            <span class="slider_title">LOOK:</span>
+            <span class="slider_title pm-dup">LOOK:</span>
             <CustomDropdown v-model="lookKey" :options="lookOptions" @change="lookChanged" />
           </div>
           <div v-if="look.style && look.style.custom" class="toolbar_item">
             <span class="slider_title">CHARACTERS:</span>
             <input v-model="customChars" class="custom-input" maxlength="128" spellcheck="false" @input="settingsChanged" />
           </div>
-          <CustomSlider v-model="cols" :simple="true" :min="20" :max="400" :step="1" :changeAction="settingsChanged" title="COLUMNS:" :padStart="3" />
-          <div v-if="look.kind !== 'halftone'" class="toolbar_item">
+          <CustomSlider v-model="cols" :simple="true" :min="20" :max="400" :step="1" :changeAction="settingsChanged" title="COLUMNS:" :padStart="3" :show="!asIs || isGenerator" />
+          <div v-if="look.kind !== 'halftone' && !asIs" class="toolbar_item">
             <span class="slider_title">DITHERING:</span>
             <CustomDropdown v-model="dither" :options="ditherOptions" @change="settingsChanged" />
           </div>
-          <CustomSlider v-model="brightness" :simple="true" :min="-100" :max="100" :step="1" :changeAction="settingsChanged" title="BRIGHTNESS:" />
-          <CustomSlider v-model="contrast" :simple="true" :min="0" :max="300" :step="1" :changeAction="settingsChanged" title="CONTRAST:" :padStart="3" />
-          <CustomSlider v-model="gamma" :simple="true" :min="20" :max="300" :step="1" :changeAction="settingsChanged" title="GAMMA:" :padStart="3" />
+          <CustomSlider v-model="brightness" :simple="true" :min="-100" :max="100" :step="1" :changeAction="settingsChanged" title="BRIGHTNESS:" :show="!asIs" />
+          <CustomSlider v-model="contrast" :simple="true" :min="0" :max="300" :step="1" :changeAction="settingsChanged" title="CONTRAST:" :padStart="3" :show="!asIs" />
+          <CustomSlider v-model="gamma" :simple="true" :min="20" :max="300" :step="1" :changeAction="settingsChanged" title="GAMMA:" :padStart="3" :show="!asIs" />
           <CustomSlider v-model="edge" :simple="true" :min="100" :max="400" :step="1" :changeAction="settingsChanged" title="EDGES:" :padStart="3" :show="look.kind === 'glyph' && look.style.kind === 'shape'" />
-          <div class="toolbar_item">
+          <div v-if="!asIs" class="toolbar_item">
             <span class="slider_title">COLORS:</span>
             <CustomDropdown v-model="themeKey" :options="themeOptions" @change="settingsChanged" />
           </div>
-          <div class="toolbar_item">
+          <div v-if="!asIs" class="toolbar_item">
             <CustomButton :clickAction="toggleInvert" :buttonText="invert ? 'INVERT: ON' : 'INVERT: OFF'" iconName :isInverted="!invert" />
           </div>
           <PmSection label="Timing" />
@@ -71,7 +71,7 @@
           <div v-if="stats" class="stats">{{ stats }}</div>
 
           <div class="spacer" style="height: 32px"></div>
-          <CustomButton :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
+          <CustomButton class="pm-own-info" :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
           <div class="spacer" style="height: 24px"></div>
           <template v-if="ready">
             <PmSection label="Export" />
@@ -79,9 +79,10 @@
               <span class="slider_title">EXPORT SIZE:</span>
               <CustomDropdown v-model="exportSize" :options="exportSizeOptions" />
             </div>
+            <!-- VIDEO's caption is a no-break space so it keeps a line's height and stays level with GIF -->
             <div class="export-grid">
-              <CustomButton :clickAction="downloadGif" upperText="EXPORT" buttonText="GIF" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
-              <CustomButton :clickAction="downloadVideo" upperText=" " buttonText="VIDEO" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
+              <CustomButton class="pm-dup" :clickAction="downloadGif" upperText="EXPORT" buttonText="GIF" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
+              <CustomButton :clickAction="downloadVideo" :upperText="' '" buttonText="VIDEO" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton :clickAction="downloadPng" buttonText="PNG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton v-if="look.kind === 'glyph'" :clickAction="downloadHtml" buttonText="HTML" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
             </div>
@@ -104,6 +105,7 @@
               <li><b>Source</b>: your image, a line of text, or a procedural animation (plasma, tunnel, torus).</li>
               <li><b>Effects</b> move the image: drift, wave, ripple, a glint of light, breathing brightness, a rolling scanline, or a decode reveal.</li>
               <li>Every loop is seamless: the last frame leads straight back into the first, so GIFs and videos repeat without a jump.</li>
+              <li><b>Image · as is</b> animates the picture itself, in its own colours and pixels. It is chosen when you come from COLOR, B&amp;W or another mode's result.</li>
               <li><b>Halftone dots</b> size every dot so that its inked area matches the brightness of its cell.</li>
               <li>For animations, <b>Bayer</b> dithering stays still where the picture is still; error diffusion can shimmer.</li>
             </ul>
@@ -133,7 +135,7 @@ import { convertToAscii, toInk } from "src/utils/ascii/converter";
 import { renderToCanvas } from "src/utils/ascii/render";
 import { THEMES, THEME_OPTIONS, isDark } from "src/utils/ascii/themes";
 import { EFFECTS, GENERATORS, imageSource, generatorSource } from "src/utils/motion/sources";
-import { renderHalftone, renderPixels } from "src/utils/motion/halftone";
+import { renderHalftone, renderPixels, renderImage } from "src/utils/motion/halftone";
 import { GifEncoder, rampQuantizer, medianCutQuantizer, frameDelays } from "src/utils/motion/gif";
 import { recordLoop, toAnimatedHtml, pickVideoType } from "src/utils/motion/exporters";
 import { exportFileName, saveBlob, saveText } from "src/utils/download";
@@ -144,6 +146,8 @@ const GENERATOR_ASPECT = 9 / 16; // height / width of procedural frames
 const PIXEL_STYLE = { kind: "binary", sx: 1, sy: 1, glyphs: [" ", "█"] };
 
 const LOOKS = {
+  // the picture itself (a COLOR or B&W result stays as it is), see renderImage()
+  image: { label: "Image · as is", kind: "image" },
   ...Object.fromEntries(Object.entries(STYLES).map(([k, s]) => [`glyph:${k}`, { label: s.label, kind: "glyph", style: s }])),
   dots: { label: "Halftone · dots", kind: "halftone", shape: "circle" },
   squares: { label: "Halftone · squares", kind: "halftone", shape: "square" },
@@ -233,10 +237,15 @@ export default {
   },
   computed: {
     theme() {
+      // the picture keeps its own colours (and exports with a colour palette)
+      if (this.asIs) return THEMES["color-light"];
       return THEMES[this.themeKey];
     },
     look() {
       return LOOKS[this.lookKey];
+    },
+    asIs() {
+      return this.look.kind === "image";
     },
     isGenerator() {
       return Boolean(GENERATORS[this.sourceKey]);
@@ -343,6 +352,9 @@ export default {
         return;
       }
       const recipe = input.recipe;
+      // a mode's result (COLOR, B&W, DRAW…) is animated as it is, not turned into text again;
+      // the original upload keeps the chosen look
+      if (!recipe && input === this.chain && input.from !== "original") this.lookKey = "image";
       if (recipe) {
         const s = recipe.settings;
         Object.assign(this, {
@@ -418,14 +430,44 @@ export default {
         const cell = measureCell(48);
         cellAspect = cell.cw / cell.ch;
       }
-      const cols = Math.round(this.cols);
+      let cols = Math.round(this.cols);
       let rows;
-      if (this.isGenerator) rows = Math.max(1, Math.round(cols * cellAspect * GENERATOR_ASPECT));
+      if (this.asIs && !this.isGenerator) {
+        // one cell per picture pixel: B&W and COLOR hand over their pixels enlarged by a whole
+        // number, which is undone here (sharp edges, far less work per frame)
+        const img = this.images[this.sourceKey];
+        const k = this.blockSize(img);
+        cols = img.width / k;
+        rows = img.height / k;
+      } else if (this.isGenerator) rows = Math.max(1, Math.round(cols * cellAspect * GENERATOR_ASPECT));
       else {
         const img = this.images[this.sourceKey];
         rows = rowsFor(cols, img.width, img.height, cellAspect);
       }
       return { cols, rows, sx, sy, atlas, cellAspect };
+    },
+    /** Largest k (≤ 32) for which the image is made of k × k blocks of one colour; 1 if none. */
+    blockSize(img) {
+      if (this.blockCache && this.blockCache.id === this.imageId && this.blockCache.img === img) return this.blockCache.k;
+      const { data, width: w, height: h } = img;
+      const d32 = new Uint32Array(data.buffer, data.byteOffset, w * h);
+      let found = 1;
+      for (let k = 32; k >= 2 && found === 1; k--) {
+        if (w % k || h % k) continue;
+        let ok = true;
+        for (let y = 0; y < h && ok; y++) {
+          const top = (y - (y % k)) * w;
+          for (let x = 0; x < w; x++) {
+            if (d32[y * w + x] !== d32[top + x - (x % k)]) {
+              ok = false;
+              break;
+            }
+          }
+        }
+        if (ok) found = k;
+      }
+      this.blockCache = { id: this.imageId, img, k: found };
+      return found;
     },
     convertOptions() {
       return {
@@ -442,8 +484,9 @@ export default {
     frameSource() {
       const g = this.grid();
       const opts = this.convertOptions();
-      const paperTone = opts.darkBackground !== opts.invert ? 0 : 1;
-      const key = [this.sourceKey, this.imageId, g.cols, g.rows, g.sx, g.sy, g.cellAspect, this.effect, this.strength, paperTone].join("|");
+      const colorOnly = this.asIs;
+      const paperTone = colorOnly ? 1 : opts.darkBackground !== opts.invert ? 0 : 1;
+      const key = [this.sourceKey, this.imageId, g.cols, g.rows, g.sx, g.sy, g.cellAspect, this.effect, this.strength, paperTone, colorOnly].join("|");
       if (this.frameCache.key === key) {
         this.frameCache.grid = g;
         return this.frameCache;
@@ -454,7 +497,7 @@ export default {
         const img = this.images[this.sourceKey];
         const baseKey = `${this.sourceKey}|${this.imageId}|${g.cols}x${g.rows}|${g.sx}x${g.sy}`;
         if (this.baseCache.key !== baseKey) this.baseCache = { key: baseKey, sample: sampleImage(img, g.cols, g.rows, g.sx, g.sy) };
-        fn = imageSource(this.baseCache.sample, this.effect, this.strength / 100, { binAspect: (g.cellAspect * g.sy) / g.sx, paperTone });
+        fn = imageSource(this.baseCache.sample, this.effect, this.strength / 100, { binAspect: (g.cellAspect * g.sy) / g.sx, paperTone, colorOnly });
       }
       this.frameCache = { key, fn, grid: g };
       return this.frameCache;
@@ -476,6 +519,10 @@ export default {
         const result = convertToAscii(sample, look.style, grid.atlas, opts);
         renderToCanvas(canvas, result, { ...ro, fontSize: scale });
         return result;
+      }
+      if (look.kind === "image") {
+        renderImage(canvas, sample.cols, sample.rows, sample.rgb, { cell: scale });
+        return null;
       }
       if (look.kind === "halftone") {
         renderHalftone(canvas, sample.cols, sample.rows, toInk(sample.tone, opts), { ...ro, shape: look.shape, cell: scale, rgb: sample.rgb });
@@ -511,8 +558,13 @@ export default {
       // whole device pixels per halftone/pixel cell: crisp, no resampling pass
       if (this.look.kind !== "glyph" && scale >= 2) scale = Math.floor(scale);
       this.renderInto(canvas, p, scale);
-      canvas.style.width = `${canvas.width / dpr}px`;
-      canvas.style.height = `${canvas.height / dpr}px`;
+      // the smallest cell or font (1 device px) can still be too big for the stage (a picture shown
+      // pixel for pixel, many columns on a phone): the canvas is then shown smaller, never cropped
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      const shrink = Math.min(1, (stage.clientWidth - pad) / w, (stage.clientHeight - pad) / h);
+      canvas.style.width = `${w * shrink}px`;
+      canvas.style.height = `${h * shrink}px`;
       this.costs.push(performance.now() - t0);
       if (this.costs.length > 30) this.costs.shift();
     },

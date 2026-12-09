@@ -3,7 +3,7 @@
   Shown only inside the Pipeline shell (AlterLayout provides pmUi).
 -->
 <template>
-  <div v-if="pmUi() === 'pipeline'" class="pm-section" role="heading" aria-level="3">{{ label }}</div>
+  <div v-if="pmUi() !== 'classic'" class="pm-section" role="heading" aria-level="3">{{ label }}</div>
 </template>
 
 <script>

@@ -50,22 +50,22 @@
           <CustomSlider v-if="selectedDitheringMethod === 'Floyd-Steinberg'" v-model="floydSteinbergFactor" :min=".1" :max="2" :step=".01" :changeAction="resizeAndBinarizeImage" title="FLOYD FACTOR:" :show="!!originalImage" :borderWidth="4" />
           <CustomSlider v-if="selectedDitheringMethod === 'Atkinson'" v-model="atkinsonFactor" :min=".1" :max="2" :step=".01" :changeAction="resizeAndBinarizeImage" title="ATKINSON FACTOR:" :show="!!originalImage" :borderWidth="4" />
           <CustomSlider v-if="selectedDitheringMethod === 'Jarvis-Judice-Ninke'" v-model="jarvisFactor" :min=".1" :max="2" :step=".01" :changeAction="resizeAndBinarizeImage" title="JARVIS FACTOR:" :show="!!originalImage" :borderWidth="4" />
-          <CustomSlider v-if="selectedDitheringMethod === 'stretch'" v-model="stretchFactor" simple="true" :min="-100" :max="100" :step="1" :change-action="resizeAndBinarizeImage" title="STRETCH FACTOR:" :show="!!originalImage" :borderWidth="4" />
+          <CustomSlider v-if="selectedDitheringMethod === 'stretch'" v-model="stretchFactor" :simple="true" :min="-100" :max="100" :step="1" :change-action="resizeAndBinarizeImage" title="STRETCH FACTOR:" :show="!!originalImage" :borderWidth="4" />
           <CustomSlider v-if="selectedDitheringMethod === 'Stucki'" v-model="stuckiFactor" :min=".1" :max="2" :step=".01" :changeAction="resizeAndBinarizeImage" title="STUCKI FACTOR:" :show="!!originalImage" :borderWidth="4" />
           <div class="spacer" style="width: 100%; height: 42px; min-height: 42px"></div>
           <template v-if="!freeMode">
             <CustomButton v-if="user" :clickAction="openCreditModal" upperText buttonText="ADD CREDITS" iconName :isInverted="true" style="margin-bottom: 12px" />
             <CustomButton v-else :clickAction="goToGumroad" upperText buttonText="SHOP" iconName :isInverted="true" style="margin-bottom: 12px" />
           </template>
-          <CustomButton :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
+          <CustomButton class="pm-own-info" :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
           <template v-if="!freeMode">
             <CustomButton v-if="user" :clickAction="logout" upperText buttonText="LOG OUT" iconSrc="/assets/icons/down arrow.svg" iconColor="#000" customRotation="rotate(-90deg)" :isInverted="true" />
             <CustomButton v-else :clickAction="openLoginModal" upperText buttonText="LOG IN" iconSrc="/assets/icons/down arrow.svg" iconColor="#000" customRotation="rotate(90deg)" :isInverted="true" />
           </template>
           <div class="spacer" style="width: 100%; height: 42px; min-height: 42px"></div>
           <PmSection label="Export" />
-          <CustomButton :clickAction="downloadForCoins" :additional-field="user && !freeMode ? Number(user.credits) : -1" :upperText="freeMode ? 'FREE' : user ? 'CREDITS' : 'LOG IN FOR SVG'" buttonText="SVG" :iconSrc="user ? '/assets/icons/down arrow.svg' : ''" iconColor="#fff" :isInverted="!user" style="margin-bottom: 7px" />
-          <CustomButton :clickAction="downloadRasterImage" :upperText="freeMode ? 'FREE' : user ? 'UNLIMITED' : `${10 - downloadCount} LEFT BEFORE LOG IN`" buttonText="PNG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" :isInverted="isSvg" style="margin-bottom: 16px" />
+          <CustomButton :class="{ 'pm-free': freeMode }" :clickAction="downloadForCoins" :additional-field="user && !freeMode ? Number(user.credits) : -1" :upperText="freeMode ? 'FREE' : user ? 'CREDITS' : 'LOG IN FOR SVG'" buttonText="SVG" :iconSrc="user ? '/assets/icons/down arrow.svg' : ''" iconColor="#fff" :isInverted="!user" style="margin-bottom: 7px" />
+          <CustomButton :class="{ 'pm-free': freeMode }" :clickAction="downloadRasterImage" :upperText="freeMode ? 'FREE' : user ? 'UNLIMITED' : `${10 - downloadCount} LEFT BEFORE LOG IN`" buttonText="PNG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" :isInverted="isSvg" style="margin-bottom: 16px" />
           <PmContinue mode="blackwhite" />
         </q-card>
       </div>
@@ -541,8 +541,10 @@ export default {
           (console.error("Cropped area is not valid."), t());
           return;
         }
-        const i = this.resolution,
-          c = (height / width) * i,
+        // at least 1 px each way: returning to this page resets the size slider for a moment
+        // (resolution 1), and a wide picture then gave a canvas 0 px high (an empty data URL)
+        const i = Math.max(1, this.resolution),
+          c = Math.max(1, (height / width) * i),
           canvas = document.createElement("canvas"),
           ctx = canvas.getContext("2d");
         ((ctx.imageSmoothingEnabled = false),

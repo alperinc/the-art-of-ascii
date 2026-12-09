@@ -125,9 +125,9 @@
             <CustomSlider v-model="pngSize" simple :min="1e3" :max="1e4" :step="1e3" :multiplier=".001" track-size="3px" title="PNG/JPG SIZE:" added-value="K" :pad-start="1" :changeAction="r => pngSize = r" :show="true" :thinBorder="true" :borderWidth="3" />
           </div>
           <section v-if="user" class="download-buttons-row" aria-label="Download Options">
-            <CustomButton :clickAction="downloadForCoins" :upperText="svgUpperText" buttonText="SVG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" :titleFontSize="12" :titleFontWeight="700" :borderWidth="3" class="download-button" aria-label="Download SVG format" />
-            <CustomButton :clickAction="downloadRasterImage" :upperText="pngUpperText" buttonText="PNG" iconSrc="/assets/icons/down arrow.svg" :iconColor="isAboveThreshold ? '#fff' : '#000'" :titleFontSize="12" :titleFontWeight="700" :borderWidth="3" :isInverted="!isAboveThreshold" :class="['download-button', { 'text-pulse': pngTextAnimating }]" aria-label="Download PNG format" />
-            <CustomButton :clickAction="downloadJpegImage" :upperText="jpgUpperText" buttonText="JPG" iconSrc="/assets/icons/down arrow.svg" :iconColor="isAboveThreshold ? '#fff' : '#000'" :titleFontSize="12" :titleFontWeight="700" :borderWidth="3" :isInverted="!isAboveThreshold" :class="['download-button', { 'text-pulse': jpgTextAnimating }]" aria-label="Download JPEG format" />
+            <CustomButton :clickAction="downloadForCoins" :upperText="svgUpperText" buttonText="SVG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" :titleFontSize="12" :titleFontWeight="700" :borderWidth="3" :class="['download-button', { 'pm-free': freeMode }]" aria-label="Download SVG format" />
+            <CustomButton :clickAction="downloadRasterImage" :upperText="pngUpperText" buttonText="PNG" iconSrc="/assets/icons/down arrow.svg" :iconColor="isAboveThreshold ? '#fff' : '#000'" :titleFontSize="12" :titleFontWeight="700" :borderWidth="3" :isInverted="!isAboveThreshold" :class="['download-button', { 'text-pulse': pngTextAnimating, 'pm-free': freeMode }]" aria-label="Download PNG format" />
+            <CustomButton :clickAction="downloadJpegImage" :upperText="jpgUpperText" buttonText="JPG" iconSrc="/assets/icons/down arrow.svg" :iconColor="isAboveThreshold ? '#fff' : '#000'" :titleFontSize="12" :titleFontWeight="700" :borderWidth="3" :isInverted="!isAboveThreshold" :class="['download-button', { 'text-pulse': jpgTextAnimating, 'pm-free': freeMode }]" aria-label="Download JPEG format" />
           </section>
           <div v-if="!user">
             <CustomButton :clickAction="openLoginModal" upperText="LOG IN FOR SVG/PNG/JPG" buttonText="SVG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" :titleFontSize="12" :titleFontWeight="700" :borderWidth="3" isInverted style="margin-bottom: 7px" />
@@ -138,7 +138,7 @@
           <div class="navigation-section">
             <CustomButton v-if="!user" :clickAction="goToGumroad" buttonText="SHOP" :borderWidth="3" isInverted class="q-mb-xs" />
             <div class="row q-gutter-xs">
-              <CustomButton :clickAction="openInfoModal" buttonText="INFO" :borderWidth="3" isInverted class="col" />
+              <CustomButton :clickAction="openInfoModal" buttonText="INFO" :borderWidth="3" isInverted class="col pm-own-info" />
               <CustomButton :clickAction="openGuides" buttonText="GUIDES" :borderWidth="3" isInverted class="col" />
               <CustomButton :clickAction="openFeedbackModal" buttonText="BUG?" :borderWidth="3" isInverted class="col" />
             </div>

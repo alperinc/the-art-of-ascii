@@ -206,3 +206,25 @@ export function renderPixels(canvas, cols, rows, bits, { cell = 8, colorMode = "
   ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
   return canvas;
 }
+
+/**
+ * The picture itself (MOTION "Image · as is" look): one source pixel per cell, in its own colours.
+ * Enlarged with nearest-neighbour sampling so dithered pixels stay sharp; reduced with smoothing
+ * so fine dither patterns do not turn into moiré.
+ * @param rgb  Uint8ClampedArray cols × rows × 3
+ */
+export function renderImage(canvas, cols, rows, rgb, { cell = 1 } = {}) {
+  canvas.width = Math.max(1, Math.round(cols * cell));
+  canvas.height = Math.max(1, Math.round(rows * cell));
+  const ctx = canvas.getContext("2d");
+  const small = scratchCanvas("image-grid", cols, rows);
+  const sctx = small.getContext("2d");
+  const img = reusableImageData(sctx, cols, rows);
+  const d32 = new Uint32Array(img.data.buffer);
+  for (let i = 0, n = cols * rows; i < n; i++) d32[i] = pack(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]);
+  sctx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = cell < 1;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}

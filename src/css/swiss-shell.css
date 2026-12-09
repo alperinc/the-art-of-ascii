@@ -1,0 +1,282 @@
+/* PeekMarket "Light" interface, Swiss style (v0.9.0): the Pipeline layout (pipeline-shell.css,
+   PipelineBar.vue) with square corners, 1px black rules, Inter type and one red accent.
+   Only the look changes, positions stay as they are. Every rule is scoped under .pm-swiss (set with
+   .pm-shell when the interface is "pipeline", see AlterLayout.vue), so the dark and classic
+   interfaces are unchanged. The pages and components set their own fonts and colours in scoped
+   styles, hence the !important. */
+.pm-swiss {
+  --sw-accent: #ff2a1a;
+  --sw-on-accent: #fff;
+  --sw-tint: #ffeceb;
+  --sw-bg: #fff;
+  --sw-panel: #fff;
+  --sw-ink: #000;
+  --sw-muted: #666;
+  --sw-soft: #d0d0d0;
+  --sw-font: "Inter", "Space Grotesk", sans-serif;
+  background: var(--sw-bg);
+  color: var(--sw-ink);
+}
+
+/* type: Inter everywhere except where characters must line up (DRAW chips, text inputs) */
+.pm-swiss .pm-top *,
+.pm-swiss .pm-pipe *,
+.pm-swiss .sidebar *:not(.material-icons):not(.draw-chip):not(.draw-tool-icon):not(.draw-color-hex):not(.custom-input):not(input):not(textarea) {
+  font-family: var(--sw-font) !important;
+  letter-spacing: -0.01em;
+}
+.pm-swiss .palette-mode-toggle::after {
+  font-family: var(--sw-font);
+}
+.pm-swiss .pm-top .pm-name,
+.pm-swiss .pm-pipe .pm-title,
+.pm-swiss .sidebar .pm-step-head h2 {
+  font-weight: 800 !important;
+  letter-spacing: -0.04em !important;
+}
+
+/* header */
+.pm-swiss .pm-top {
+  box-shadow: inset 0 -1px 0 var(--sw-ink);
+}
+.pm-swiss .pm-name {
+  font-size: 22px !important;
+}
+.pm-swiss .pm-sub {
+  color: var(--sw-ink) !important;
+}
+.pm-swiss .pm-btn {
+  border: 1px solid var(--sw-ink) !important;
+  border-radius: 0 !important;
+  background: var(--sw-panel) !important;
+  color: var(--sw-ink) !important;
+  font-weight: 600 !important;
+}
+.pm-swiss .pm-btn:not(.pm-btn--ghost) {
+  background: var(--sw-ink) !important;
+  color: var(--sw-panel) !important;
+}
+.pm-swiss .pm-btn--ghost.is-open {
+  box-shadow: inset 0 0 0 2px var(--sw-accent) !important;
+}
+.pm-swiss .pm-menu {
+  border: 1px solid var(--sw-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.pm-swiss .pm-menu-item {
+  border-radius: 0 !important;
+}
+.pm-swiss .pm-menu-item:hover,
+.pm-swiss .pm-menu-item:focus-visible {
+  border-color: var(--sw-ink) !important;
+}
+.pm-swiss .pm-menu-item.is-active {
+  background: var(--sw-tint) !important;
+}
+.pm-swiss .pm-menu-glyph {
+  border: 1px solid var(--sw-ink) !important;
+  border-radius: 0 !important;
+}
+
+/* chain cards */
+.pm-swiss .pm-card {
+  border: 1px solid var(--sw-ink) !important;
+  border-radius: 0 !important;
+  background: var(--sw-panel) !important;
+  box-shadow: none !important;
+  color: var(--sw-ink) !important;
+}
+.pm-swiss .pm-card.is-next {
+  border-color: var(--sw-soft) !important;
+  color: var(--sw-muted) !important;
+  background: transparent !important;
+}
+.pm-swiss .pm-card.is-active {
+  background: var(--sw-accent) !important;
+  border-color: var(--sw-accent) !important;
+  color: var(--sw-on-accent) !important;
+}
+.pm-swiss .pm-card.is-active .pm-kicker,
+.pm-swiss .pm-card.is-active .pm-meta {
+  color: var(--sw-on-accent) !important;
+}
+.pm-swiss .pm-thumb {
+  border: 1px solid currentColor !important;
+  border-radius: 0 !important;
+  background-color: transparent;
+}
+.pm-swiss .pm-card.is-next .pm-thumb {
+  border-color: var(--sw-soft) !important;
+}
+.pm-swiss .pm-thumb.is-dark {
+  background-color: var(--sw-on-accent) !important;
+  color: var(--sw-accent) !important;
+  border-color: var(--sw-on-accent) !important;
+}
+.pm-swiss .pm-kicker {
+  color: var(--sw-ink) !important;
+  letter-spacing: 0.02em !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pm-swiss .pm-title {
+  font-size: 18px !important;
+}
+.pm-swiss .pm-meta {
+  color: var(--sw-muted) !important;
+}
+.pm-swiss .pm-arrow svg {
+  stroke: var(--sw-ink);
+  stroke-width: 1.2;
+}
+
+/* preview card and settings card */
+.pm-swiss .q-page .main-content,
+.pm-swiss .q-page .sidebar {
+  border: 1px solid var(--sw-ink) !important;
+  border-radius: 0 !important;
+}
+.pm-swiss .q-page .sidebar {
+  background: var(--sw-panel);
+}
+.pm-swiss .sidebar .pm-step-head h2 {
+  font-size: 30px !important;
+}
+.pm-swiss .pm-step-head span {
+  color: var(--sw-muted) !important;
+}
+.pm-swiss .pm-section {
+  color: var(--sw-accent) !important;
+  border-top: 2px solid var(--sw-ink) !important;
+  letter-spacing: 0.06em !important;
+  text-align: center;
+}
+.pm-swiss .slider_title,
+.pm-swiss .control_title,
+.pm-swiss .chain-title {
+  color: var(--sw-ink) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em !important;
+}
+
+/* sliders: a rule under the value instead of a box */
+.pm-swiss .slider_item {
+  border: 0 !important;
+  border-bottom: 1px solid var(--sw-ink) !important;
+  border-radius: 0 !important;
+}
+/* Inter is wider than Space Grotesk: 700 at 20px keeps three digits clear of the slider */
+.pm-swiss .slider_item span {
+  color: var(--sw-ink) !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+}
+.pm-swiss .q-slider__track {
+  background: var(--sw-soft) !important;
+}
+.pm-swiss .q-slider__selection,
+.pm-swiss .q-slider__thumb {
+  color: var(--sw-accent) !important;
+}
+
+/* dropdowns, buttons, inputs */
+.pm-swiss .custom-dropdown,
+.pm-swiss .custom-dropdown .q-field__control {
+  border-radius: 0 !important;
+}
+.pm-swiss .wide-block {
+  border: 1px solid var(--sw-ink) !important;
+  border-radius: 0 !important;
+}
+.pm-swiss .custom-input,
+.pm-swiss .sidebar input[type="text"],
+.pm-swiss .sidebar input[type="number"],
+.pm-swiss .sidebar textarea {
+  border-width: 1px !important;
+  border-radius: 0 !important;
+}
+
+/* input switch and "made from" choice */
+.pm-swiss .chain-switch {
+  border-width: 1px !important;
+  border-radius: 0 !important;
+}
+.pm-swiss .chain-option + .chain-option {
+  border-left-width: 1px !important;
+}
+.pm-swiss .chain-option.is-active {
+  background: var(--sw-accent) !important;
+  color: var(--sw-on-accent) !important;
+}
+.pm-swiss .pm-input label {
+  border: 1px solid var(--sw-soft) !important;
+  border-radius: 0 !important;
+}
+.pm-swiss .pm-input label.is-on {
+  border-color: var(--sw-ink) !important;
+  background: var(--sw-tint) !important;
+}
+.pm-swiss .pm-input input {
+  accent-color: var(--sw-accent);
+}
+
+/* DRAW: tool buttons, character chips, colour well, cursor */
+.pm-swiss .draw-tool,
+.pm-swiss .draw-chip,
+.pm-swiss .draw-color input[type="color"] {
+  border-width: 1px !important;
+  border-radius: 0 !important;
+}
+.pm-swiss .draw-tool.is-on,
+.pm-swiss .draw-chip.is-on {
+  background: var(--sw-accent) !important;
+  color: var(--sw-on-accent) !important;
+  border-color: var(--sw-accent) !important;
+}
+.pm-swiss .draw-cursor {
+  outline-color: var(--sw-accent) !important;
+}
+.pm-swiss .draw-caret {
+  background: rgba(255, 42, 26, 0.3);
+  border-left-color: var(--sw-accent) !important;
+}
+.pm-swiss .drop-zone.drag-over {
+  outline-color: var(--sw-accent) !important;
+}
+
+/* "Continue to …" */
+.pm-swiss .pm-continue {
+  background: linear-gradient(rgba(255, 255, 255, 0), var(--sw-panel) 14px) !important;
+}
+.pm-swiss .pm-continue button:not(.pm-continue-alt) {
+  background: var(--sw-accent) !important;
+  color: var(--sw-on-accent) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+.pm-swiss .pm-continue button svg {
+  stroke: var(--sw-on-accent);
+}
+
+/* phone: the sticky preview's gap matches the white sheet */
+@media (max-width: 860px) {
+  .pm-swiss .q-page .main-content {
+    box-shadow: 0 6px 0 0 var(--sw-bg);
+  }
+}
+
+/* COLOR "Edit palettes" window (v0.9.3): Quasar opens it outside the shell, so it reads the interface
+   from <body>. On wide screens it sits just left of the settings card (32 px page padding + 360 px card
+   + 20 px gap) instead of over the middle of the picture; on phones it stays centred. */
+@media (min-width: 861px) {
+  body.pm-swiss-on .edit-palettes-dialog .q-dialog__inner--minimized {
+    justify-content: flex-end;
+    padding-right: 412px;
+  }
+}

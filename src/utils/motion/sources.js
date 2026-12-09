@@ -65,10 +65,12 @@ function bilinear(src, W, H, u, v, wrapX) {
  * @param base       sample from sampleImage()
  * @param effect     key of EFFECTS
  * @param strength   0..1
- * @param opts       { binAspect: physical bin width / height, paperTone: tone that leaves a cell blank }
+ * @param opts       { binAspect: physical bin width / height, paperTone: tone that leaves a cell blank,
+ *                     colorOnly: the look draws only the cell colours ("Image · as is"), so the tones are
+ *                     skipped and every effect, scan and decode included, shows in the colours }
  * @returns {(p:number) => object} frame function; the returned sample object is reused
  */
-export function imageSource(base, effect, strength, { binAspect = 1, paperTone = 1 } = {}) {
+export function imageSource(base, effect, strength, { binAspect = 1, paperTone = 1, colorOnly = false } = {}) {
   const { cols, rows, sx, sy } = base;
   const W = cols * sx;
   const H = rows * sy;
@@ -83,7 +85,7 @@ export function imageSource(base, effect, strength, { binAspect = 1, paperTone =
   // the displacement of the cell centre.
   const displace = (map, wrapX) => {
     const uv = [0, 0];
-    for (let y = 0; y < H; y++) {
+    for (let y = 0; y < H && !colorOnly; y++) {
       for (let x = 0; x < W; x++) {
         map(x + 0.5, y + 0.5, uv);
         tone[y * W + x] = bilinear(src, W, H, uv[0], uv[1], wrapX);
@@ -106,7 +108,7 @@ export function imageSource(base, effect, strength, { binAspect = 1, paperTone =
 
   // Tonal effects: tone' = tone + gain(x, y)·(1 − tone) + offset; colours follow per cell.
   const lighten = (gainAt) => {
-    for (let y = 0; y < H; y++) {
+    for (let y = 0; y < H && !colorOnly; y++) {
       for (let x = 0; x < W; x++) {
         const i = y * W + x;
         const g = gainAt(x + 0.5, y + 0.5);
@@ -192,6 +194,29 @@ export function imageSource(base, effect, strength, { binAspect = 1, paperTone =
       const amp = s * 0.03 * W;
       return (p) => {
         const y0 = -band + p * (H + band);
+        if (colorOnly) {
+          // colours only: rows outside the band are the picture unchanged; only the band is shifted and lit
+          const lift = 0.25 + 0.4 * s;
+          for (let r = 0; r < rows; r++) {
+            const cy = (r + 0.5) * sy;
+            const t = (cy - y0) / band;
+            const row = r * cols * 3;
+            if (t <= 0 || t >= 1) {
+              rgb.set(srcRgb.subarray(row, row + cols * 3), row);
+              continue;
+            }
+            const w = Math.sin(Math.PI * t);
+            const g = lift * w;
+            const shift = (w * amp * Math.sin(cy * 1.7 + TAU * p * 9)) / sx;
+            for (let c = 0; c < cols; c++) {
+              const cx = clampI(Math.floor(c + 0.5 + shift), cols - 1);
+              const o = row + c * 3;
+              const i = row + cx * 3;
+              for (let k = 0; k < 3; k++) rgb[o + k] = srcRgb[i + k] + g * (255 - srcRgb[i + k]);
+            }
+          }
+          return out;
+        }
         displace((cx, cy, uv) => {
           const t = (cy - y0) / band;
           const w = t > 0 && t < 1 ? Math.sin(Math.PI * t) : 0;
@@ -220,13 +245,19 @@ export function imageSource(base, effect, strength, { binAspect = 1, paperTone =
             const q = cellRand[ci] * (1 - scramble); // so that v = 1 reveals every cell
             const state = q < v - scramble ? 2 : q < v ? 1 : 0;
             const noise = state === 1 ? 0.15 + 0.85 * hash(ci, tick) : 0;
+            const o = ci * 3;
+            if (colorOnly) {
+              // revealed: the picture; resolving: grey noise; not yet: paper
+              const v8 = state === 1 ? 255 * (paperTone > 0.5 ? 1 - noise : noise) : 255 * paperTone;
+              for (let k = 0; k < 3; k++) rgb[o + k] = state === 2 ? srcRgb[o + k] : v8;
+              continue;
+            }
             for (let yy = r * sy; yy < (r + 1) * sy; yy++) {
               for (let xx = c * sx; xx < (c + 1) * sx; xx++) {
                 const i = yy * W + xx;
                 tone[i] = state === 2 ? src[i] : state === 1 ? (paperTone > 0.5 ? 1 - noise : noise) : paperTone;
               }
             }
-            const o = ci * 3;
             rgb[o] = srcRgb[o];
             rgb[o + 1] = srcRgb[o + 1];
             rgb[o + 2] = srcRgb[o + 2];

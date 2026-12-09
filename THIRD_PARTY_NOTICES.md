@@ -41,6 +41,13 @@ içinde gelir.
   Hepsi yayımlanmış yöntemlerdir; PeekMarket uygulaması bağımsızdır, kod kopyalanmadı ve yeni bağımlılık eklenmedi.
 - Halftone ve "look" fikri için incelenen ascii-magic-art (MIT) projesinden kod alınmadı (REFERENCES.md).
 
+## Yazı tipleri (Google Fonts üzerinden, `index.html`)
+
+| Yazı tipi | Lisans | Not |
+|---|---|---|
+| Space Grotesk | SIL Open Font License 1.1 | © The Space Grotesk Project Authors |
+| Inter | SIL Open Font License 1.1 | © The Inter Project Authors; v0.9.0 İsviçre stili |
+
 ## Logo
 
 PeekMarket logosu (`branding/peekmarket-logo-source.png`) proje sahibine aittir.

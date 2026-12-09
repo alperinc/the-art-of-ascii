@@ -35,7 +35,7 @@ export default {
   inject: { pmUi: { default: () => () => "classic" } },
   computed: {
     pipeline() {
-      return this.pmUi() === "pipeline";
+      return this.pmUi() !== "classic";
     },
     fromFull() {
       return MODE_LABELS[this.from] || this.from.toUpperCase();

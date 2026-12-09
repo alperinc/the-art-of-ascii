@@ -42,7 +42,7 @@
           <CustomSlider v-model="edge" :simple="true" :min="100" :max="400" :step="1" :changeAction="scheduleRender" title="EDGES:" :padStart="3" :show="hasImage && currentStyle.kind === 'shape'" />
           <PmSection v-if="hasImage" label="Colors" />
           <div v-if="hasImage" class="toolbar_item">
-            <span class="slider_title">COLORS:</span>
+            <span class="slider_title pm-dup">COLORS:</span>
             <CustomDropdown v-model="themeKey" :options="themeOptions" @change="scheduleRender" />
           </div>
           <div v-if="hasImage" class="toolbar_item">
@@ -51,12 +51,12 @@
           <div v-if="stats" class="stats">{{ stats }}</div>
 
           <div class="spacer" style="height: 32px"></div>
-          <CustomButton :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
+          <CustomButton class="pm-own-info" :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
           <div class="spacer" style="height: 24px"></div>
           <template v-if="hasImage">
             <PmSection label="Export" />
             <div class="export-grid">
-              <CustomButton :clickAction="downloadTxt" upperText="EXPORT" buttonText="TXT" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
+              <CustomButton class="pm-dup" :clickAction="downloadTxt" upperText="EXPORT" buttonText="TXT" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton :clickAction="copyText" upperText="CLIPBOARD" buttonText="COPY" iconName :isInverted="true" />
               <CustomButton :clickAction="downloadHtml" buttonText="HTML" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton :clickAction="downloadSvg" buttonText="SVG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />

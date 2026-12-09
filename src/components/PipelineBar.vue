@@ -3,6 +3,8 @@
   The chain of modes is the navigation: SOURCE → BLACK|WHITE / COLOR (or TYPE / LINE) → ASCII →
   DRAW (optional) → MOTION. Each card shows whether its step is in the current chain
   (src/utils/workspace.js). The tools TYPE, LINE and ADJUST open from the Tools menu.
+  Header (v0.9.1): New upload, Tools, Dark UI, Info (opens the page's own info window; the
+  classic interface is reached from the dark one).
 -->
 <template>
   <header class="pm-top">
@@ -23,7 +25,8 @@
           </button>
         </span>
       </span>
-      <button type="button" class="pm-btn pm-btn--ghost pm-btn--classic" title="Back to the classic interface" @click="$emit('classic')">Classic UI</button>
+      <button type="button" class="pm-btn pm-btn--ghost pm-btn--classic" title="Dark interface with floating tools" @click="$emit('float')">Dark UI</button>
+      <button type="button" class="pm-btn pm-btn--ghost" title="About this mode" @click="openInfo">Info</button>
     </span>
   </header>
 
@@ -79,7 +82,7 @@ const USER_INPUT = ["pointerdown", "touchstart", "wheel", "keydown"];
 
 export default {
   name: "PipelineBar",
-  emits: ["classic"],
+  emits: ["float"],
   data() {
     return { toolsOpen: false, toolItems: TOOL_ITEMS };
   },
@@ -215,6 +218,11 @@ export default {
       // every mode page has its own hidden file input; use the one of the page on screen
       const input = document.querySelector(".pm-view input[type=file]");
       if (input) input.click();
+    },
+    openInfo() {
+      // the page's own INFO button (.pm-own-info, hidden in this interface) opens its info window
+      const button = document.querySelector(".pm-view .pm-own-info .wide-block");
+      if (button) button.click();
     },
   },
 };

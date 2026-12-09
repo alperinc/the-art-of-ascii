@@ -56,7 +56,7 @@
           </template>
 
           <div class="spacer" style="height: 24px"></div>
-          <CustomButton :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
+          <CustomButton class="pm-own-info" :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
           <template v-if="hasImage">
             <PmSection label="Export" />
             <CustomButton :clickAction="downloadPng" upperText="ADJUSTED IMAGE" buttonText="PNG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" style="margin-bottom: 7px" />

@@ -122,14 +122,44 @@ seçicinin altındaki ikinci satırdan açılırlar.
 - MOTION'da görünüşü aynı karakterler (boşluk ve boş braille `⠀`) ayrılamaz. Hücre renkleri MOTION'a geçmez.
 - DRAW katman, seçim/taşıma ve animasyon karesi içermez.
 
-## Pipeline arayüzü (v0.6.0, varsayılan, deneme)
+## Light arayüzü, İsviçre stili (v0.9.0, varsayılan)
+
+- Pipeline arayüzünün yerleşimi aynen kalır. Görünüm: beyaz zemin, kare köşeler, 1 px siyah çizgiler, Inter yazı tipi,
+  tek vurgu rengi kırmızı (`#ff2a1a`).
+- `src/css/swiss-shell.css`: kurallar `.pm-swiss` altında; `AlterLayout.vue` bu sınıfı arayüz `pipeline` iken `.pm-shell`
+  ile birlikte verir. Renkler ve yazı tipi dosyanın başındaki `--sw-*` değişkenlerinde.
+- Sayfalar ve bileşenler kendi yazı tipini/rengini scoped stillerde tanımladığı için kurallar `!important` kullanır.
+  DRAW karakter düğmeleri, renk kodu ve metin alanları eşit genişlikli yazı tipinde kalır.
+- Inter, `index.html`'deki Google Fonts bağlantısından gelir.
+- `localStorage` `peekmarket.ui`: kayıt yoksa `pipeline`.
+- Başlık (v0.9.1): New upload, Tools, Dark UI, Info. Info, sayfanın gizlenen INFO düğmesini (`.pm-own-info`) tıklar; yeni bir
+  sayfa INFO düğmesine bu sınıfı vermeli. INFO'ya bitişik `.spacer`'lar da gizlenir. Classic UI düğmesi yok (koyu
+  arayüzden geçilir). Ücretsiz modda dışa aktarma düğmelerinin "FREE" başlığı (`.pm-free`) Light ve Dark'ta gizli.
+- Bölüm başlığını tekrarlayan yazı (`PmSection label="Tool"` + "TOOL:") `.pm-dup` sınıfıyla Light ve Dark'ta gizlenir;
+  yeni bir sayfada aynı durum olursa o yazıya bu sınıf verilmeli. Light'ta bölüm başlıkları ortalı ve kırmızı (v0.9.2).
+- COLOR "Edit palettes" penceresi geniş ekranda ayar kartının solunda, dikeyde ortalı (v0.9.3, `body.pm-swiss-on`).
+- Kısıt: toplu işlem, palet düzenleme ve geri bildirim pencereleri eski Light görünümünde; logo turkuaz kalır.
+
+## Koyu "yüzen araçlar" arayüzü (v0.8.0)
+
+- Pencerenin tamamı çalışma alanı; üstte araçlar (Upload, Type, Line, Adjust) ve arayüz geçişi (Light, Classic), altta zincir
+  (Source → B|W → Color → ASCII → Draw → Motion) yüzen yuvarlak gruplarda. Sayfanın ayar kartı sağda yüzen koyu panel.
+- `src/components/FloatBar.vue`: `PipelineBar`'ı `extends` ile devralır (zincir durumu, gezinme, yükleme aynı); yalnızca
+  işaretleme ve görünüm farklı.
+- `src/css/float-shell.css`: `pipeline-shell.css` üstüne kurulur (`.pm-shell.pm-float`); sayfaların kontrolleri yalnızca
+  renk alır. Quasar menüleri kabuğun dışında açıldığı için `body.pm-float-on` sınıfıyla boyanır.
+- `localStorage` `peekmarket.ui`: `pipeline` / `float` / `classic`; kayıt yoksa v0.8.0'da `float`, v0.9.0'dan beri `pipeline`.
+- Kısıt: toplu işlem, palet düzenleme ve geri bildirim pencereleri açık renkte kalır; tasarımdaki sürükle-karşılaştır
+  bölme çizgisi ve tema yuvarlakları uygulanmadı (sayfalarda karşılığı yok).
+
+## Pipeline arayüzü (v0.6.0, v0.8.0'dan beri "Light", v0.9.0'dan beri İsviçre stilinde)
 
 - Üstte zincir kartları gezinmedir; altında önizleme (sol) ve ayarlar (sağ) kartları.
 - `src/components/PipelineBar.vue`: kaynak kartı yükleme açar; mod kartları o moda geçer. Kart durumu
   `chainState`'ten gelir (`src/utils/workspace.js`); küçük resimler bir adım bırakıldığında arka planda üretilir.
 - `src/css/pipeline-shell.css`: sayfaların `.layout-container` / `.sidebar` / `.main-content` yerleşimi yalnızca
   `.pm-shell` altında değişir; sayfaların kendi logosu, başlığı ve mod seçicisi kabukta gizlenir.
-- "Classic UI" / "Pipeline UI" düğmeleriyle iki arayüz arasında geçilir (`localStorage`: `peekmarket.ui`).
+- "Dark UI" / "Classic UI" düğmeleriyle arayüzler arasında geçilir (`localStorage`: `peekmarket.ui`).
 - Ayar kartı (v0.6.1): adım başlığı (`PmStepHead`), bölüm başlıkları (`PmSection`), altta yapışkan "Continue to …"
   (`PmContinue`); ASCII/MOTION girdi seçimi iki seçenek kartı (`ChainSource`). Bunlar `AlterLayout`'un
   `provide` ettiği `pmUi` ile yalnızca Pipeline'da çizilir. Sayfaların UPLOAD düğmesi (`.pm-own-upload`) kabukta gizlenir.
@@ -160,6 +190,12 @@ Bir görüntü modlar arasında taşınır: **her mod bir önceki modun çıktı
 - BLACK|WHITE / COLOR çıktısı: ekrandaki işlenmiş canvas, saydam alanlar beyaz, ~1600 px'e tam sayı katıyla yumuşatmasız büyütülmüş.
 - ASCII çıktısı: işlenmiş metin görüntüsü + "tarif" (kaynak pikseller ve tüm ASCII ayarları). MOTION tarifi alıp aynı ASCII
   sanatını üretir ve canlandırır ("Still" efektinde birebir aynı).
+- MOTION, tarifsiz bir mod sonucu (COLOR, B&W, DRAW…) aldığında **Image · as is** görünüşüne geçer (v0.10.0): resim kendi
+  piksel ve renkleriyle canlanır (bir hücre = bir kaynak pikseli, ~1600 px sınırı), metne çevrilmez. Efektler renklere
+  uygulanır (`imageSource` `colorOnly`; Scanline ve Decode da renkte görünür). Bu görünüşte sütun, titreklik, parlaklık /
+  kontrast / gama, renk teması ve ters çevirme gizlidir; GIF renk paletiyle, beyaz zeminle çıkar. Orijinal yükleme seçilince
+  görünüş değişmez; ASCII tarifi gelince eskisi gibi metin görünüşü kurulur. COLOR / B&W'nin tam sayı katlı büyütmesi geri
+  çözülür (`blockSize`); sahneden büyük tuval küçültülerek gösterilir, kırpılmaz (v0.10.1).
 - MOTION çıktısı: o anki kare (1280 px); zincir MOTION'dan ASCII'ye de devam edebilir.
 - ASCII ve MOTION'da **INPUT** seçici: önceki modun sonucu veya orijinal yükleme; altında zincir izi.
 - Yükleme (düğme veya bırakma) hangi modda yapılırsa yapılsın yeni orijinal olur ve zinciri o moddan başlatır.

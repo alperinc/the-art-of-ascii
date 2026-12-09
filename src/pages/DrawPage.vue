@@ -21,7 +21,7 @@
           <ChainSource :from="chainFrom" v-model="useOriginal" @change="applyInput" />
 
           <PmSection label="Tool" />
-          <span class="slider_title">TOOL:</span>
+          <span class="slider_title pm-dup">TOOL:</span>
           <div class="draw-tools" role="radiogroup" aria-label="Drawing tool">
             <button v-for="t in tools" :key="t.key" type="button" role="radio" :aria-checked="tool === t.key" :aria-label="t.label" :title="t.hint" :class="['draw-tool', { 'is-on': tool === t.key }]" @click="setTool(t.key)">
               <span class="draw-tool-icon" aria-hidden="true">{{ t.icon }}</span>{{ t.label }}
@@ -69,11 +69,11 @@
           <div v-if="stats" class="stats">{{ stats }}</div>
 
           <div class="spacer" style="height: 24px"></div>
-          <CustomButton :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
+          <CustomButton class="pm-own-info" :clickAction="openInfoModal" upperText buttonText="INFO" iconName :isInverted="true" style="margin-bottom: 12px" />
           <template v-if="grid">
             <PmSection label="Export" />
             <div class="export-grid">
-              <CustomButton :clickAction="downloadTxt" upperText="EXPORT" buttonText="TXT" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
+              <CustomButton class="pm-dup" :clickAction="downloadTxt" upperText="EXPORT" buttonText="TXT" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton :clickAction="copyText" upperText="CLIPBOARD" buttonText="COPY" iconName :isInverted="true" />
               <CustomButton :clickAction="downloadHtml" buttonText="HTML" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
               <CustomButton :clickAction="downloadSvg" buttonText="SVG" iconSrc="/assets/icons/down arrow.svg" iconColor="#fff" />
@@ -775,9 +775,14 @@ export default {
   border: 2px solid #000;
   border-radius: 6px;
   background: #fff;
-  font: 600 15px ui-monospace, Consolas, monospace;
+  font: 600 14px/1 ui-monospace, Consolas, monospace;
   cursor: pointer;
   padding: 0;
+  /* block and shade characters come from a fallback font taller than the line: centre them and keep them inside */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 .draw-page .draw-chip.is-on {
   background: #000;

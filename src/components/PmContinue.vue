@@ -35,7 +35,7 @@ export default {
   props: { mode: { type: String, required: true } },
   computed: {
     pipeline() {
-      return this.pmUi() === "pipeline";
+      return this.pmUi() !== "classic";
     },
     next() {
       return (NEXT[this.mode] || [])[0] || "";

@@ -1,5 +1,146 @@
 # Değişiklik günlüğü
 
+## 0.10.1 — 2026-12-08
+
+### Düzeltildi
+- MOTION: "Image · as is" görünüşünde büyük resim (COLOR / B&W çıktısı ~1600 px) sahneye sığmıyor, ortası büyütülmüş
+  görünüyordu. Sebep: en küçük hücre 1 piksel sayılıyordu. Tuval artık sahneden büyükse küçültülerek gösterilir
+  (bütün görünüşlerde; telefonda çok sütunlu görünüşler de kırpılmaz).
+- MOTION: COLOR ve B&W sonucunu tam sayı katıyla büyütülmüş verir; "Image · as is" bu büyütmeyi geri çözer (k × k aynı renk
+  bloklarını bulur, k ≤ 32). Bir hücre = bir resim pikseli; BAYER 2×2 ile COLOR çıktısında kare süresi 30–90 ms'den ~3 ms'ye indi.
+- BLACK|WHITE: sayfaya dönülünce boyut kaydırıcısı bir an 1'e iniyordu; yatay resimlerde tuval 0 px yüksekliğe düşüp
+  konsola "Failed to load display image." yazıyordu. Tuval en az 1 px.
+- BLACK|WHITE: STRETCH FACTOR kaydırıcısı `simple` özelliğini metin olarak alıyordu (Vue uyarısı).
+
+### Test edildi (otomatik, başsız Chrome, geliştirme sunucusu)
+- 7 test resmi (dikey 600×800, yatay 1600×700, kare, 64×48, 4000×3000, saydam PNG, 300×1200 WEBP) ve 13 mod zinciri
+  (B&W/COLOR/ASCII/DRAW/TYPE/LINE/ADJUST → MOTION, COLOR → ASCII → MOTION, B&W → ASCII → DRAW → MOTION…): 240 adım.
+  Her adımda önizleme kartın içinde mi, boş mu, konsol hatası var mı kontrol edildi.
+- MOTION: 13 görünüş × 8 efekt, COLOR / ASCII / B&W girdisiyle; döngü hareket ediyor mu, sona varınca başa dönüyor mu, kare süresi.
+  Bütün kaynaklar (resim, metin, plazma, tünel, torus) 4 görünüşte.
+- 8 sayfanın her açılır menü seçeneği ve her kaydırıcının en küçük / en büyük değeri (146 adım).
+- DRAW: 7 araç gerçek fare olaylarıyla (kalem, silgi, çizgi, kutu, metin, doldurma, seçme), geri alma, her karakter düğmesi.
+- Dışa aktarma: 25 dosya (B&W, COLOR, ASCII, DRAW, TYPE, LINE; MOTION PNG / GIF / HTML / WebM üç görünüşte) indi, boş değil.
+- Telefon 375×812 (8 sayfa, iki resim) ve Dark / Classic arayüzleri (9 sayfa geçişi). Son turda bulgu yok.
+- Bulgu değil, not: orta tonlu (parlaklık > eşik) bir saydam PNG B&W'de tamamen beyaz (saydam) çıkar; eşik yükseltilince görünür.
+
+## 0.10.0 — 2026-12-08
+
+### Eklendi
+- MOTION: yeni görünüş **Image · as is**. Resmi kendi piksel ve renkleriyle canlandırır (`renderImage`, `halftone.js`;
+  büyütürken keskin, küçültürken yumuşatmalı). COLOR, B&W veya DRAW sonucundan MOTION'a geçince kendiliğinden seçilir;
+  önceden bu sonuç her seferinde ASCII'ye çevriliyordu. Diğer görünüşler listede duruyor.
+- `imageSource` için `colorOnly` seçeneği: tonlar atlanır, bütün efektler (Scanline ve Decode dahil) renklere uygulanır.
+  Scanline bu kipte yalnız bant satırlarını işler.
+
+### Test edildi (geliştirme sunucusu, 1440×900, başlangıç resmi, COLOR sonucu 1464×1044)
+- COLOR → MOTION: görünüş Image · as is, renkler korunuyor, ekran görüntüsünde Scanline bandı görünüyor.
+- Kare süresi: Still 18, Scanline 10, Decode 29, Drift 27, Wave 32, Breathe 37, Glint 46, Ripple 118 ms. Ripple bu
+  boyutta yavaş: önizleme 15 FPS'in altında kalabilir.
+- ASCII → MOTION: eskisi gibi ASCII · SHAPE, 120 sütun. 960 px dışa aktarma karesi 960×685. Konsol hatası yok; üretim
+  derlemesi başarılı. GIF / video dosyası indirilerek ayrıca denenmedi.
+
+## 0.9.3 — 2026-12-08
+
+### Değişti
+- Light: COLOR "Edit palettes" penceresi geniş ekranda (861 px ve üstü) ortada, resmin üstünde değil; ayar kartının hemen
+  solunda (20 px boşlukla) ve dikeyde ortalı. Telefonda ortada kalır. Dark ve Classic değişmedi. Pencere gövdeye açıldığı
+  için arayüz `<body>`deki `pm-swiss-on` sınıfından okunur (`AlterLayout.vue`, `swiss-shell.css`).
+
+### Test edildi (geliştirme sunucusu, 1440×900)
+- Pencere açıkken kartın sağ kenarı 1028 px, ayar kartının sol kenarı 1048 px; üst 37, alt 863 px (dikeyde ortalı).
+  Ekran görüntüsüyle bakıldı. Üretim derlemesi başarılı.
+
+## 0.9.2 — 2026-12-08
+
+### Değişti
+- Bölüm başlığını hemen altında tekrarlayan yazılar yeni arayüzlerde (Light ve Dark) gizlendi (`pm-dup`):
+  DRAW "TOOL:", TYPE "TEXT:" ve "STYLE:", ASCII "COLORS:", MOTION "LOOK:", ASCII / DRAW / LINE / TYPE / MOTION dışa aktarma
+  düğmesinin "EXPORT" yazısı. Düğme yazısı yerini korur, yanındaki düğmeyle hizası bozulmaz. Klasik arayüzde hepsi görünür.
+- Light'ta bölüm başlıkları (TOOL, EXPORT…) ortalı ve kırmızı.
+
+### Düzeltildi
+- DRAW karakter düğmeleri: blok ve gölge karakterleri (yedek yazı tipinden geliyor) kutudan taşıyordu. Kutu karakteri ortalar,
+  satır yüksekliği 1, yazı 14 px, taşan kısım kesilir. Bütün arayüzlerde.
+- MOTION: VIDEO düğmesinin boş başlığı (düz boşluk) yükseklik almıyordu, VIDEO GIF'ten yukarıda duruyordu. Başlık artık bölünmez
+  boşluk; iki düğme aynı hizada.
+
+### Test edildi (geliştirme sunucusu, 1440×900)
+- Light: DRAW, TYPE, ASCII, MOTION'da tekrar yok; dışa aktarma ızgaraları hizalı; karakter düğmeleri büyütülmüş ekran
+  görüntüsünde kutularının içinde ve ortalı.
+- Classic: DRAW'da "TOOL:" görünüyor. Konsol hatası yok; üretim derlemesi başarılı.
+
+## 0.9.1 — 2026-12-08
+
+### Değişti — Light arayüzü başlığı ve ayar kartı sadeleşti
+- Başlık: New upload, Tools, Dark UI, **Info**. "Classic UI" düğmesi kaldırıldı; klasik arayüze koyu arayüzün "Classic"
+  düğmesinden geçilir.
+- Info, ekrandaki sayfanın kendi bilgi penceresini açar: her sayfanın INFO düğmesi `pm-own-info` sınıfını aldı, Light'ta
+  gizlenir ve başlıktaki düğme onu tıklar (`PipelineBar.openInfo`). Koyu ve klasik arayüzde sayfadaki INFO yerinde kalır.
+- INFO'nun önündeki ve arkasındaki boşluklar (`.spacer`) Light'ta kaldırıldı; B|W'de açılır menüden sonra doğrudan
+  EXPORT bölümü gelir.
+- Dışa aktarma düğmelerinin üstündeki "FREE" yazısı yeni arayüzlerde (Light ve Dark) gizlendi (`pm-free`, yalnızca ücretsiz
+  modda). Klasik arayüzde ve ücretli modda yazılar aynen kalır.
+
+### Test edildi (geliştirme sunucusu, 1440×900 ve 375×812 mobil öykünme)
+- Sekiz sayfada başlıktaki Info o sayfanın bilgi penceresini açtı (ADJUST'ta görsel olarak da bakıldı), Escape kapattı;
+  sayfadaki INFO ve görünür "FREE" yazısı yok.
+- Dark: sayfadaki INFO görünür, "FREE" yok. Classic: INFO ve iki "FREE" yazısı görünür. Light → Dark → Classic → New UI
+  geçişleri çalışıyor.
+- Telefonda başlıktaki dört düğme sığıyor. Üretim derlemesi başarılı; localhost:4000'de aynı sonuç.
+
+## 0.9.0 — 2026-12-08
+
+### Değişti — Light arayüzü İsviçre stilinde, yeniden varsayılan
+- Kullanıcı Light (Pipeline) arayüzünün yerleşimini koruyup başka stiller denemek istedi. Sekiz stil ve 5. stilin altı
+  çeşidi ekran görüntüsüyle karşılaştırıldı; 5. stil ("İsviçre / editoryal") seçildi.
+- Yerleşim aynı (üst bar, zincir kartları, solda önizleme, sağda ayarlar); değişen yalnızca görünüm:
+  - beyaz zemin, kare köşeler, 1 px siyah çizgiler, gölge yok;
+  - yazı tipi Inter (başlıklar 800, sıkı harf aralığı); DRAW karakter düğmeleri ve metin alanları eşit genişlikli kalır;
+  - tek vurgu rengi kırmızı (`#ff2a1a`): etkin zincir kartı, bölüm başlıkları, kaydırıcılar, girdi seçimi, DRAW araçları,
+    "Continue to …";
+  - kaydırıcılarda kutu yerine değerin altında tek çizgi; Tools menüsü de kare ve çizgili.
+- Yeni dosya `src/css/swiss-shell.css`: bütün kurallar `.pm-swiss` altında (arayüz `pipeline` iken `.pm-shell` ile birlikte
+  verilir). Koyu ve klasik arayüz değişmedi. Eski Light görünümü kodda duruyor; bu sınıf onun üstüne yazıyor.
+- `peekmarket.ui` kaydı yoksa varsayılan artık `pipeline` (İsviçre stili). Kaydı olan kullanıcı seçtiği arayüzde kalır.
+  Klasik arayüzün "New UI" düğmesi Light'a döner.
+- Inter, `index.html`'deki mevcut Google Fonts bağlantısına eklendi (yeni npm bağımlılığı yok).
+
+### Test edildi (geliştirme sunucusu, 1440×900 ve 375×812 mobil öykünme)
+- Sekiz sayfa (B|W, COLOR, ASCII, DRAW, MOTION, TYPE, LINE, ADJUST) yeni stilde açıldı; Tools menüsü açıldı.
+- Kayıt yokken arayüz İsviçre stilinde açılıyor. Light → Dark → Light → Classic → New UI geçişleri çalışıyor; koyu ve klasik
+  görünüm değişmedi (klasikte yazı Space Grotesk, kaydırıcı kenarı 4 px).
+- Inter Space Grotesk'ten geniş: üç haneli kaydırıcı değerleri (100, 255) 20 px / 700 ile kaydırıcıya binmiyor; ADJUST kaynak
+  kartının uzun başlığı "…" ile kısalıyor.
+- Konsol hatası yok (iki Vue "Plugin has already been applied" uyarısı var). Üretim derlemesi başarılı; localhost:4000'de
+  İsviçre stili ve Inter yüklü.
+- Test edilmedi: gerçek telefon. Toplu işlem, palet düzenleme ve geri bildirim pencereleri eski Light görünümünde.
+
+## 0.8.0 — 2026-12-08
+
+### Eklendi — koyu "yüzen araçlar" arayüzü (v0.9.0'a kadar varsayılan)
+- Tasarım tuvalindeki F2'den uygulandı: pencerenin tamamı çalışma alanı (koyu, ince ızgara), araçlar köşelerde yüzen
+  yuvarlak gruplarda, her ikonun altında etiket.
+  - Üst: logo ve dosya adı; ortada Upload, Type, Line, Adjust; sağda arayüz geçişi (Light = Pipeline, Classic).
+  - Alt: zincir Source → B|W → Color → ASCII → Draw → Motion; bulunulan adım turkuaz, zincirde olan adımlarda küçük nokta.
+  - Sayfanın kendi ayar kartı sağda yüzen koyu bir panel; kaydırıcılar, açılır menüler (menü listesi dahil), düğmeler,
+    girdi kartları, DRAW araçları ve "Continue to …" koyu renklere uyarlandı. Sayfaların işlevi değişmedi.
+  - Telefon / dar tablet (≤ 860 px): üstte başlık ve araçlar, önizleme yapışık, altında ayarlar, zincir altta sabit.
+- Yeni dosyalar: `src/components/FloatBar.vue` (zincir mantığını `PipelineBar`'dan devralır), `src/css/float-shell.css`
+  (bütün kurallar `.pm-float` / `body.pm-float-on` altında).
+
+### Değişti
+- `peekmarket.ui`: `float` (varsayılan), `pipeline`, `classic`. Daha önce Classic'i seçen kullanıcıda Classic kalır.
+- Pipeline başlığına "Dark UI", klasik arayüzün köşe düğmesine "New UI" (koyu arayüze döner) eklendi.
+- `PmStepHead`, `PmSection`, `PmContinue`, `ChainSource` klasik dışındaki her arayüzde çizilir.
+
+### Test edildi (geliştirme sunucusu, 1440×900 ve 375×812 mobil öykünme)
+- Sekiz sayfa (B|W, COLOR, ASCII, DRAW, MOTION, TYPE, LINE, ADJUST) koyu arayüzde açıldı; açılır menü listesi koyu.
+- Dark → Light → Dark → Classic → New UI geçişleri; Light ve Classic görünümü değişmedi.
+- Telefon: önizleme üstte ve kaydırırken yapışık, "Continue" alt zincir çubuğunun üstünde.
+- Konsol hatası yok; üretim derlemesi başarılı ve localhost:4000'de koyu arayüzle açılıyor.
+- Test edilmedi: gerçek telefon (dokunmatik); toplu işlem, palet düzenleme ve geri bildirim pencereleri açık renkte kalıyor.
+
 ## 0.7.1 — 2026-12-06
 
 ### Düzeltildi

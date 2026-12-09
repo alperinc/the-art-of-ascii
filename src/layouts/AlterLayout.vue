@@ -5,9 +5,11 @@
 <template>
   <q-layout>
     <q-page-container>
-      <!-- PeekMarket: "Pipeline" interface around the pages; "Classic UI" switches it off (kept in localStorage) -->
-      <div :class="{ 'pm-shell': ui === 'pipeline' }">
-        <PipelineBar v-if="ui === 'pipeline'" @classic="setUi('classic')" />
+      <!-- PeekMarket: interface around the pages, kept in localStorage: "pipeline" (light cards in the
+           Swiss style, default), "float" (dark) or "classic" (the recovered interface, no shell) -->
+      <div :class="{ 'pm-shell': ui !== 'classic', 'pm-float': ui === 'float', 'pm-swiss': ui === 'pipeline' }">
+        <FloatBar v-if="ui === 'float'" @classic="setUi('classic')" @pipeline="setUi('pipeline')" />
+        <PipelineBar v-if="ui === 'pipeline'" @float="setUi('float')" />
         <div class="pm-view">
           <!-- PeekMarket: modes stay alive between visits so their work is kept (src/utils/workspace.js) -->
           <router-view v-slot="{ Component }">
@@ -17,7 +19,7 @@
           </router-view>
         </div>
       </div>
-      <button v-if="ui === 'classic'" type="button" class="pm-classic-toggle" @click="setUi('pipeline')">Pipeline UI</button>
+      <button v-if="ui === 'classic'" type="button" class="pm-classic-toggle" @click="setUi('pipeline')">New UI</button>
     </q-page-container>
   </q-layout>
 </template>
@@ -26,20 +28,25 @@
 import { mapState, mapActions } from "vuex";
 import { signInWithPopup, auth, provider } from "src/firebase";
 import PipelineBar from "components/PipelineBar.vue";
+import FloatBar from "components/FloatBar.vue";
 import "src/css/pipeline-shell.css";
+import "src/css/float-shell.css";
+import "src/css/swiss-shell.css";
 
 const UI_KEY = "peekmarket.ui";
+const UIS = ["pipeline", "float", "classic"];
 
 export default {
   name: "MainLayout",
-  components: { PipelineBar },
+  components: { PipelineBar, FloatBar },
   provide() {
     // read by the settings-card pieces (PmStepHead, PmSection, PmContinue, ChainSource)
     return { pmUi: () => this.ui };
   },
   data() {
-    // PeekMarket: interface shell, "pipeline" (default) or "classic"
-    return { ui: localStorage.getItem(UI_KEY) === "classic" ? "classic" : "pipeline" };
+    // PeekMarket: interface shell; "pipeline" unless the user picked another one
+    const saved = localStorage.getItem(UI_KEY);
+    return { ui: UIS.includes(saved) ? saved : "pipeline" };
   },
   computed: {
     ...mapState({
@@ -50,6 +57,8 @@ export default {
     setUi(ui) {
       this.ui = ui;
       localStorage.setItem(UI_KEY, ui);
+      document.body.classList.toggle("pm-float-on", ui === "float");
+      document.body.classList.toggle("pm-swiss-on", ui === "pipeline");
       // pages size their canvases from their container: let them measure the new layout
       this.$nextTick(() => window.dispatchEvent(new Event("resize")));
     },
@@ -97,6 +106,11 @@ export default {
       }
     },
     buyCredits() {},
+  },
+  mounted() {
+    // menus and dialogs open outside the shell (Quasar portals): they read the theme from <body>
+    document.body.classList.toggle("pm-float-on", this.ui === "float");
+    document.body.classList.toggle("pm-swiss-on", this.ui === "pipeline");
   },
   created() {
     auth.onAuthStateChanged((e) => {

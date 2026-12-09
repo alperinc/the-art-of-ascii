@@ -86,6 +86,25 @@
 .pm-shell .q-page .pm-own-upload {
   display: none !important;
 }
+/* Light interface (v0.9.1): the header's "Info" opens the page's info window, so the page's own INFO
+   button and the spacers around it go (the dark interface has no Info in its bars and keeps them) */
+.pm-shell:not(.pm-float) .q-page .pm-own-info,
+.pm-shell:not(.pm-float) .q-page .spacer:has(+ .pm-own-info),
+.pm-shell:not(.pm-float) .q-page .pm-own-info + .spacer {
+  display: none !important;
+}
+/* everything is free (src/config.js FREE_MODE): no "FREE" caption over the export buttons */
+.pm-shell .q-page .pm-free .control_title {
+  display: none !important;
+}
+/* a title that only repeats the section label above it (PmSection "Tool" + "TOOL:", v0.9.2).
+   A button's caption keeps its height so the buttons beside it in the export grid stay aligned. */
+.pm-shell .q-page span.pm-dup {
+  display: none !important;
+}
+.pm-shell .q-page .pm-dup .control_title {
+  visibility: hidden;
+}
 /* COLOR: the auto-palette switch sat next to UPLOAD; on its own it gets a caption (part of the switch, so clicking it toggles) */
 .pm-shell .q-page .upload-section {
   margin-top: 8px;

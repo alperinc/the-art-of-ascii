@@ -85,7 +85,7 @@ npm run icons
 - `#/adjust` **AdjustPage**: yüklemeyi ton, renk ve kırpma ile düzenleme (diğer modlardan önce)
 - `#/motion` **MotionPage**: görsel, yazı veya prosedürel kaynaktan döngülü animasyon (ASCII, halftone, piksel); GIF, video, PNG, HTML (FEATURES.md)
 
-Varsayılan arayüz "Pipeline": üstteki kartlar zincirin adımlarıdır; "Classic UI" eski arayüze döner (FEATURES.md).
+Varsayılan arayüz kartlı "Light" (İsviçre stili: beyaz, ince siyah çizgiler, kırmızı vurgu); "Dark UI" koyu yüzen araçlar arayüzüne, "Classic UI" eski arayüze geçer (FEATURES.md).
 
 Modlar zincirlenir: bir modda yapılan çalışma bir sonrakine girdi olarak geçer (ADJUST → BLACK|WHITE → ASCII → DRAW → MOTION; TYPE ve LINE Tools menüsünden kaynak olarak); geri dönünce ayarlar korunur (FEATURES.md, "Zincirleme çalışma").
 
